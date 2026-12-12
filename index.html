@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e4d3e">
+<meta name="theme-color" content="#0f4c5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
@@ -17,11 +17,12 @@
   .vimg{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px}
   .next .actbtn{width:100%;padding:14px 16px;border:0;border-radius:10px;background:var(--wa);color:var(--wa-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
+  /* DEEP TEAL / OCEAN BLUE (#0f4c5c) + WARM ORANGE (#e36414) THEME */
   :root{
-    --bg:#edf2f0; --surface:#ffffff; --ink:#13241f; --muted:#4f665f; --line:#cde0d9; --field:#f4f9f7;
-    --head:#0e4d3e; --head-ink:#ffffff; --head-sub:#c2e0d6; --gold:#d4a234;
-    --accent:#0e4d3e; --accent-ink:#ffffff; --navy-btn:#0e4d3e; --navy-btn-ink:#ffffff;
-    --wa:#157a3d; --wa-ink:#ffffff; --danger:#b3392b; --scrim:rgba(5,12,10,.94);
+    --bg:#edf3f5; --surface:#ffffff; --ink:#10252b; --muted:#4b6770; --line:#c9dce2; --field:#f3f8fa;
+    --head:#0f4c5c; --head-ink:#ffffff; --head-sub:#bfe0e8; --gold:#e36414;
+    --accent:#0f4c5c; --accent-ink:#ffffff; --navy-btn:#0f4c5c; --navy-btn-ink:#ffffff;
+    --wa:#157a3d; --wa-ink:#ffffff; --danger:#b3392b; --scrim:rgba(5,14,18,.94);
     --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
     --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
@@ -120,7 +121,7 @@
   #lb{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 12px}
   #lb img{max-width:100%;max-height:100%;object-fit:contain}
   #lbClose{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;background:#ffffff26;color:#fff;cursor:pointer}
-  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:#0b261f;color:#fff;border:1px solid #2b594c;padding:10px 16px;border-radius:99px;font-size:14px;text-align:center}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:#09252e;color:#fff;border:1px solid #265969;padding:10px 16px;border-radius:99px;font-size:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -473,9 +474,9 @@
     var H=headH+24+metaH+24+descH+(link?124:70);
     var cv=document.createElement('canvas');cv.width=W;cv.height=H;
     var x=cv.getContext('2d');
-    x.fillStyle='#edf2f0';x.fillRect(0,0,W,H);
-    x.fillStyle='#0e4d3e';x.fillRect(0,0,W,headH);
-    x.fillStyle='#d4a234';x.fillRect(0,headH-8,W,8);
+    x.fillStyle='#edf3f5';x.fillRect(0,0,W,H);
+    x.fillStyle='#0f4c5c';x.fillRect(0,0,W,headH);
+    x.fillStyle='#e36414';x.fillRect(0,headH-8,W,8);
     x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
     x.font='700 50px '+FD;
     x.fillText('ACTION & FOLLOW-UP TRACKER',W/2,headH/2-4);
@@ -484,25 +485,25 @@
     x.fillStyle='#fff';rr(x,M,y,W-2*M,metaH,12);x.fill();
     meta.forEach(function(m,i){
       var yy=y+36+i*56;
-      x.fillStyle='#4f665f';x.font='600 22px '+FB;x.fillText(m[0].toUpperCase(),M+24,yy);
-      x.fillStyle=(i===0?'#0e4d3e':'#13241f');x.font='700 28px '+FB;
+      x.fillStyle='#4b6770';x.font='600 22px '+FB;x.fillText(m[0].toUpperCase(),M+24,yy);
+      x.fillStyle=(i===0?'#0f4c5c':'#10252b');x.font='700 28px '+FB;
       var v=m[1],maxV=W-2*M-370;
       if(x.measureText(v).width>maxV){while(v.length>1&&x.measureText(v+'…').width>maxV)v=v.slice(0,-1);v+='…'}
       x.fillText(v,M+350,yy);
-      if(i<meta.length-1){x.fillStyle='#dce8e3';x.fillRect(M+24,yy+26,W-2*M-48,2)}
+      if(i<meta.length-1){x.fillStyle='#d9e6eb';x.fillRect(M+24,yy+26,W-2*M-48,2)}
     });
     y+=metaH+24;
     x.fillStyle='#fff';rr(x,M,y,W-2*M,descH-10,12);x.fill();
-    x.fillStyle='#0e4d3e';x.font='600 26px '+FD;
+    x.fillStyle='#0f4c5c';x.font='600 26px '+FD;
     x.fillText('DESCRIPTION',M+24,y+36);
-    x.fillStyle='#13241f';x.font='400 30px '+FB;
+    x.fillStyle='#10252b';x.font='400 30px '+FB;
     lines.forEach(function(l,k){x.fillText(l,M+24,y+90+k*LH)});
-    x.fillStyle='#5c756d';x.font='400 20px '+FB;x.textAlign='center';
+    x.fillStyle='#5c7680';x.font='400 20px '+FB;x.textAlign='center';
     if(link){
       x.fillText('Open or update status in app:',W/2,H-100);
-      x.fillStyle='#0e4d3e';x.font='700 23px '+FB;
+      x.fillStyle='#0f4c5c';x.font='700 23px '+FB;
       x.fillText(link,W/2,H-68);
-      x.fillStyle='#5c756d';x.font='400 20px '+FB;
+      x.fillStyle='#5c7680';x.font='400 20px '+FB;
     }
     x.fillText('Generated '+(entryTimeText||fmtNow()),W/2,H-30);
     return cv;
