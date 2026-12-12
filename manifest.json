@@ -3,8 +3,8 @@
   "short_name": "Followup App",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0e4d3e",
-  "theme_color": "#0e4d3e",
+  "background_color": "#0f4c5c",
+  "theme_color": "#0f4c5c",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/906/906334.png",
