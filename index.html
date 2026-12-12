@@ -90,16 +90,18 @@
   .live-clock-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--field);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
   .note-content-pill{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 
+  /* UPDATED STATUS BUTTON COLOURS: In-Progress = Amber/Gold, Pending = Light Red */
   .status-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
   .st-opt{padding:10px 8px;border:2px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font-weight:700;font-size:14px;text-align:center;cursor:pointer}
   .st-opt.active[data-st="Completed"]{border-color:#157a3d;background:rgba(21,122,61,.14);color:#157a3d}
-  .st-opt.active[data-st="In-Progress"]{border-color:#0e4d3e;background:rgba(14,77,62,.14);color:#0e4d3e}
-  .st-opt.active[data-st="Pending"]{border-color:#b87414;background:rgba(212,162,52,.2);color:#9a5d08}
+  .st-opt.active[data-st="In-Progress"]{border-color:#b87414;background:rgba(212,162,52,.22);color:#9a5d08}
+  .st-opt.active[data-st="Pending"]{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
 
+  /* UPDATED STATUS BADGE COLOURS: In-Progress = Amber/Gold, Pending = Light Red */
   .st-badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
   .st-Completed{background:#dcfce7;color:#15803d}
-  .st-In-Progress{background:#d1fae5;color:#0e4d3e}
-  .st-Pending{background:#fef3c7;color:#b45309}
+  .st-In-Progress{background:#fef3c7;color:#b45309}
+  .st-Pending{background:#fee2e2;color:#b91c1c}
 
   .form-badge{display:inline-block;background:var(--head);color:#fff;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.04em;margin-bottom:10px}
   .thread-no-badge{background:var(--head);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
