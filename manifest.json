@@ -1,0 +1,15 @@
+{
+  "name": "Action & Follow-up Tracker",
+  "short_name": "Followup App",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e4d3e",
+  "theme_color": "#0e4d3e",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/906/906334.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
