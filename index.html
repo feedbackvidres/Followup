@@ -80,6 +80,7 @@
   .note-section{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface);margin-top:14px}
   .note-section-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
   .note-section-title{margin:0;font-family:var(--font-display);font-size:17px;letter-spacing:.05em;color:var(--head)}
+  .live-clock-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--field);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
   .note-content-pill{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 
   .status-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
@@ -133,13 +134,19 @@
         <input type="text" id="taskNo" value="Auto-generated on Save" readonly>
       </div>
       <div class="field">
+        <label for="liveDateTime">Entry Date &amp; Time (Real-Time)</label>
+        <input type="text" id="liveDateTime" readonly>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="responsible">Responsible Person</label>
+        <input type="text" id="responsible" autocomplete="name" placeholder="Name / Department">
+      </div>
+      <div class="field">
         <label for="startDate">Follow-up Start Date</label>
         <input type="date" id="startDate">
       </div>
-    </div>
-    <div class="field">
-      <label for="responsible">Responsible Person</label>
-      <input type="text" id="responsible" autocomplete="name" placeholder="Name / Department">
     </div>
 
     <div id="notesList" style="margin-top:12px"></div>
@@ -211,6 +218,10 @@
     var p=String(v).split('-');
     return p.length===3 ? p[2]+'-'+p[1]+'-'+p[0] : v;
   }
+  function fmtNowSeconds(){
+    var d=new Date(),h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
+    return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'  '+pad(h)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+ap;
+  }
   function fmtNow(){
     var d=new Date(),h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
     return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'  '+pad(h)+':'+pad(d.getMinutes())+' '+ap;
@@ -220,7 +231,19 @@
   function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200)}
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])})}
 
+  // Auto-fill real-time Date & Time + Today's Start Date
   $('startDate').value=todayISO();
+  function updateLiveClocks(){
+    var nowStr = fmtNowSeconds();
+    if($('liveDateTime') && !currentTaskNo){
+      $('liveDateTime').value = nowStr;
+    }
+    document.querySelectorAll('.live-clock-pill').forEach(function(el){
+      el.textContent = fmtNow();
+    });
+  }
+  updateLiveClocks();
+  setInterval(updateLiveClocks, 1000);
 
   var notesData = ['', ''];
 
@@ -229,6 +252,7 @@
       savedThreadLink='';currentTaskNo='';
       $('taskNo').value='Auto-generated on Save';
       $('next').hidden=true;
+      updateLiveClocks();
     }
   }
 
@@ -297,6 +321,7 @@
     var noteLines=nList.map(function(n, i){return '*Note '+(i+1)+':* '+n}).join('\n');
     return '*ACTION & FOLLOW-UP TRACKER*\n'+
       (currentTaskNo?'*Task No.:* '+currentTaskNo+'\n':'')+
+      '*Entry Date & Time:* '+($('liveDateTime').value||fmtNow())+'\n'+
       noteLines+'\n'+
       '*Responsible Person:* '+val('responsible')+'\n'+
       '*Follow-up Start Date:* '+fmtDate($('startDate').value)+'\n'+
@@ -336,12 +361,13 @@
       document.fonts.load('400 30px "Barlow"'),document.fonts.load('600 24px "Barlow"'),document.fonts.load('700 26px "Barlow"')
     ]).catch(function(){});
   }
-  async function buildCanvas(link, taskNoText){
+  async function buildCanvas(link, taskNoText, entryTimeText){
     await loadFonts();
     var W=1080,M=40;
     var nList=getFilledNotes();
     var meta=[
       ['Task No.', taskNoText || 'Pending'],
+      ['Entry Date & Time', entryTimeText || fmtNow()],
       ['Responsible Person', val('responsible')],
       ['Follow-up Start Date', fmtDate($('startDate').value)]
     ];
@@ -391,7 +417,7 @@
       x.fillText(link,W/2,H-68);
       x.fillStyle='#5c756d';x.font='400 20px '+FB;
     }
-    x.fillText('Generated '+fmtNow(),W/2,H-30);
+    x.fillText('Generated '+(entryTimeText||fmtNow()),W/2,H-30);
     return cv;
   }
   function fname(){return (currentTaskNo||'Action_Followup_Task')+'.jpg'}
@@ -409,11 +435,15 @@
     function done(){lbl.textContent='Save to Google Sheet';b.disabled=false}
     try{
       var token=makeToken(),link=viewerLink(token);
-      var cvInit=await buildCanvas(link, 'Assigned in Sheet');
+      var exactEntryTime=fmtNow();
+      $('liveDateTime').value=exactEntryTime;
+
+      var cvInit=await buildCanvas(link, 'Assigned in Sheet', exactEntryTime);
       var imgBase64=cvInit.toDataURL('image/jpeg',0.88).split(',')[1];
 
       var payload={
         notes:getFilledNotes(),
+        createdAt:exactEntryTime,
         responsible:$('responsible').value.trim(),
         startDate:$('startDate').value,
         description:$('desc').value.trim(),
@@ -429,7 +459,7 @@
       $('taskNo').value=currentTaskNo;
       $('savedTaskNo').textContent=currentTaskNo;
 
-      var cvFinal=await buildCanvas(link, currentTaskNo);
+      var cvFinal=await buildCanvas(link, currentTaskNo, exactEntryTime);
       lastBlob=await new Promise(function(r){cvFinal.toBlob(r,'image/jpeg',0.9)});
       var finalBase64=cvFinal.toDataURL('image/jpeg',0.88).split(',')[1];
 
@@ -480,6 +510,7 @@
     $('startDate').value=todayISO();
     savedThreadLink='';currentTaskNo='';
     $('taskNo').value='Auto-generated on Save';
+    updateLiveClocks();
     lastBlob=null;$('next').hidden=true;window.scrollTo(0,0);toast('Ready for new entry.');
   });
 
@@ -561,7 +592,8 @@
 
       var hdr=document.createElement('div');
       hdr.className='note-section-hdr';
-      hdr.innerHTML='<h3 class="note-section-title">Action &amp; Follow-up for '+esc(noteLabel)+'</h3>';
+      hdr.innerHTML='<h3 class="note-section-title">Action &amp; Follow-up for '+esc(noteLabel)+'</h3>'+
+                    '<span class="live-clock-pill">'+esc(fmtNow())+'</span>';
       sec.appendChild(hdr);
 
       var noteBox=document.createElement('div');
