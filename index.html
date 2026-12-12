@@ -46,7 +46,7 @@
   .panel h2{margin:0 0 12px;font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-align:left}
 
   .filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .flt-pill{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--field);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+  .flt-pill{padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--field);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
   .flt-pill.active{background:var(--head);color:#fff;border-color:var(--head)}
   .search-box{margin-bottom:12px}
 
@@ -90,14 +90,14 @@
   .live-clock-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--field);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
   .note-content-pill{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 
-  /* UPDATED STATUS BUTTON COLOURS: In-Progress = Amber/Gold, Pending = Light Red */
+  /* STATUS BUTTON COLOURS: Completed = Green, In-Progress = Amber/Gold, Pending = Light Red */
   .status-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
   .st-opt{padding:10px 8px;border:2px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font-weight:700;font-size:14px;text-align:center;cursor:pointer}
   .st-opt.active[data-st="Completed"]{border-color:#157a3d;background:rgba(21,122,61,.14);color:#157a3d}
   .st-opt.active[data-st="In-Progress"]{border-color:#b87414;background:rgba(212,162,52,.22);color:#9a5d08}
   .st-opt.active[data-st="Pending"]{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
 
-  /* UPDATED STATUS BADGE COLOURS: In-Progress = Amber/Gold, Pending = Light Red */
+  /* STATUS BADGE COLOURS: Completed = Green, In-Progress = Amber/Gold, Pending = Light Red */
   .st-badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
   .st-Completed{background:#dcfce7;color:#15803d}
   .st-In-Progress{background:#fef3c7;color:#b45309}
@@ -206,10 +206,10 @@
     </div>
 
     <div class="filter-bar" id="dashFilters">
-      <button type="button" class="flt-pill active" data-flt="ALL">All</button>
-      <button type="button" class="flt-pill" data-flt="Pending">Pending</button>
-      <button type="button" class="flt-pill" data-flt="In-Progress">In-Progress</button>
-      <button type="button" class="flt-pill" data-flt="Completed">Completed</button>
+      <button type="button" class="flt-pill active" data-flt="ALL" id="fltAll">All</button>
+      <button type="button" class="flt-pill" data-flt="Pending" id="fltPending">Pending</button>
+      <button type="button" class="flt-pill" data-flt="In-Progress" id="fltInProgress">In-Progress</button>
+      <button type="button" class="flt-pill" data-flt="Completed" id="fltCompleted">Completed</button>
     </div>
 
     <div id="dashList" style="display:grid;gap:12px">
@@ -307,8 +307,20 @@
     loadDashboard();
   });
 
+  function updateFilterCounts(){
+    var cAll = allDashboardTasks.length;
+    var cPen = allDashboardTasks.filter(function(t){return t.overallStatus==='Pending'}).length;
+    var cInp = allDashboardTasks.filter(function(t){return t.overallStatus==='In-Progress'}).length;
+    var cCom = allDashboardTasks.filter(function(t){return t.overallStatus==='Completed'}).length;
+    $('fltAll').textContent = 'All ('+cAll+')';
+    $('fltPending').textContent = 'Pending ('+cPen+')';
+    $('fltInProgress').textContent = 'In-Progress ('+cInp+')';
+    $('fltCompleted').textContent = 'Completed ('+cCom+')';
+  }
+
   // Dashboard Rendering & Filtering
   function renderDashboardList(){
+    updateFilterCounts();
     var box=$('dashList');
     var q=($('dashSearch').value||'').toLowerCase().trim();
     var filtered = allDashboardTasks.filter(function(t){
@@ -319,7 +331,7 @@
     });
 
     if(!filtered.length){
-      box.innerHTML='<p class="hint">No tasks found. Tap "+ New Task" on the left to create one.</p>';
+      box.innerHTML='<p class="hint">No tasks in "'+esc(dashFilter)+'" filter.</p>';
       return;
     }
 
