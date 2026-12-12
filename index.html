@@ -35,7 +35,7 @@
   .masthead h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,7.5vw,38px);letter-spacing:.06em;line-height:1.05}
   .masthead p{margin:4px 0 0;font-size:13px;letter-spacing:.03em;color:var(--head-sub)}
 
-  /* APP NAVIGATION TABS */
+  /* APP NAVIGATION TABS (+ NEW TASK ON LEFT SIDE) */
   .app-nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
   .app-nav .wrap{display:flex;gap:8px;padding-block:10px}
   .nav-tab{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
@@ -43,9 +43,8 @@
 
   main.wrap{padding-block:16px 40px;display:grid;gap:16px}
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
-  .panel h2{margin:0 0 12px;font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .panel h2{margin:0 0 12px;font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-align:left}
 
-  /* DASHBOARD STYLES */
   .filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .flt-pill{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--field);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
   .flt-pill.active{background:var(--head);color:#fff;border-color:var(--head)}
@@ -133,38 +132,13 @@
 
 <nav class="app-nav">
   <div class="wrap">
-    <button type="button" class="nav-tab active" id="tabDash">All Tasks</button>
-    <button type="button" class="nav-tab" id="tabNew">+ New Task</button>
+    <button type="button" class="nav-tab active" id="tabNew">+ New Task</button>
+    <button type="button" class="nav-tab" id="tabDash">All Tasks</button>
   </div>
 </nav>
 
-<!-- VIEW 1: ALL TASKS DASHBOARD -->
-<main class="wrap" id="dashView">
-  <section class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h2 style="margin:0">All Action Tasks</h2>
-      <button type="button" id="btnRefreshDash" class="flt-pill" style="color:var(--accent)">↻ Refresh</button>
-    </div>
-
-    <div class="search-box">
-      <input type="text" id="dashSearch" placeholder="Search by Task No, Person, or Note...">
-    </div>
-
-    <div class="filter-bar" id="dashFilters">
-      <button type="button" class="flt-pill active" data-flt="ALL">All</button>
-      <button type="button" class="flt-pill" data-flt="Pending">Pending</button>
-      <button type="button" class="flt-pill" data-flt="In-Progress">In-Progress</button>
-      <button type="button" class="flt-pill" data-flt="Completed">Completed</button>
-    </div>
-
-    <div id="dashList" style="display:grid;gap:12px">
-      <p class="hint">Loading tasks...</p>
-    </div>
-  </section>
-</main>
-
-<!-- VIEW 2: NEW TASK FORM -->
-<main class="wrap" id="formMain" hidden>
+<!-- VIEW 1: NEW TASK FORM -->
+<main class="wrap" id="formMain">
   <section class="panel">
     <h2>Create New Action Task</h2>
     <div class="pair">
@@ -215,6 +189,31 @@
 
     <button class="btn reset" id="btnReset" type="button">Clear Form</button>
   </div>
+</main>
+
+<!-- VIEW 2: ALL TASKS DASHBOARD -->
+<main class="wrap" id="dashView" hidden>
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0">All Action Tasks</h2>
+      <button type="button" id="btnRefreshDash" class="flt-pill" style="color:var(--accent)">↻ Refresh</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="dashSearch" placeholder="Search by Task No, Person, or Note...">
+    </div>
+
+    <div class="filter-bar" id="dashFilters">
+      <button type="button" class="flt-pill active" data-flt="ALL">All</button>
+      <button type="button" class="flt-pill" data-flt="Pending">Pending</button>
+      <button type="button" class="flt-pill" data-flt="In-Progress">In-Progress</button>
+      <button type="button" class="flt-pill" data-flt="Completed">Completed</button>
+    </div>
+
+    <div id="dashList" style="display:grid;gap:12px">
+      <p class="hint">Loading tasks...</p>
+    </div>
+  </section>
 </main>
 
 <!-- VIEW 3: SINGLE TASK & PER-NOTE THREAD VIEWER -->
@@ -281,24 +280,24 @@
   updateLiveClocks();
   setInterval(updateLiveClocks, 1000);
 
-  // Navigation between Dashboard, New Task, and Task Thread Viewer
+  // Navigation between New Task (Left), All Tasks Dashboard (Right), and Thread Viewer
   function showScreen(name){
-    $('dashView').hidden = (name !== 'dash');
     $('formMain').hidden = (name !== 'new');
+    $('dashView').hidden = (name !== 'dash');
     $('viewer').hidden   = (name !== 'view');
-    $('tabDash').classList.toggle('active', name === 'dash' || name === 'view');
     $('tabNew').classList.toggle('active', name === 'new');
+    $('tabDash').classList.toggle('active', name === 'dash' || name === 'view');
     window.scrollTo(0,0);
   }
 
+  $('tabNew').addEventListener('click',function(){
+    history.replaceState(null,'',location.pathname);
+    showScreen('new');
+  });
   $('tabDash').addEventListener('click',function(){
     history.replaceState(null,'',location.pathname);
     showScreen('dash');
     loadDashboard();
-  });
-  $('tabNew').addEventListener('click',function(){
-    history.replaceState(null,'',location.pathname);
-    showScreen('new');
   });
   $('btnBackDash').addEventListener('click',function(){
     history.replaceState(null,'',location.pathname);
@@ -318,7 +317,7 @@
     });
 
     if(!filtered.length){
-      box.innerHTML='<p class="hint">No tasks found. Tap "+ New Task" above to create one.</p>';
+      box.innerHTML='<p class="hint">No tasks found. Tap "+ New Task" on the left to create one.</p>';
       return;
     }
 
@@ -817,14 +816,13 @@
       .catch(function(e){$('vMsg').textContent='Could not open task: '+((e&&e.message)||'Check internet')});
   }
 
-  // Initial Boot
+  // Initial Boot (Opens + New Task on Left by Default)
   var initToken=null;
   try{initToken=new URLSearchParams(location.search).get('r')}catch(e){}
   if(initToken){
     openTaskViewer(initToken);
   }else{
-    showScreen('dash');
-    loadDashboard();
+    showScreen('new');
   }
 })();
 </script>
