@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f4c5c'/><rect x='26' y='26' width='460' height='460' rx='92' fill='none' stroke='%23e36414' stroke-width='16'/><rect x='128' y='112' width='256' height='288' rx='32' fill='%23ffffff'/><path d='M184 216l40 40 104-104' fill='none' stroke='%23e36414' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/><line x1='180' y1='318' x2='332' y2='318' stroke='%230f4c5c' stroke-width='22' stroke-linecap='round'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f4c5c'/><rect x='26' y='26' width='460' height='460' rx='92' fill='none' stroke='%23e36414' stroke-width='16'/><rect x='128' y='112' width='256' height='288' rx='32' fill='%23ffffff'/><path d='M184 216l40 40 104-104' fill='none' stroke='%23e36414' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/><line x1='180' y1='318' x2='332' y2='318' stroke='%230f4c5c' stroke-width='22' stroke-linecap='round'/></svg>">
 <title>Action &amp; Follow-up Tracker</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -17,7 +19,6 @@
   .vimg{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px}
   .next .actbtn{width:100%;padding:14px 16px;border:0;border-radius:10px;background:var(--wa);color:var(--wa-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
-  /* DEEP TEAL / OCEAN BLUE (#0f4c5c) + WARM ORANGE (#e36414) THEME */
   :root{
     --bg:#edf3f5; --surface:#ffffff; --ink:#10252b; --muted:#4b6770; --line:#c9dce2; --field:#f3f8fa;
     --head:#0f4c5c; --head-ink:#ffffff; --head-sub:#bfe0e8; --gold:#e36414;
@@ -36,7 +37,6 @@
   .masthead h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,7.5vw,38px);letter-spacing:.06em;line-height:1.05}
   .masthead p{margin:4px 0 0;font-size:13px;letter-spacing:.03em;color:var(--head-sub)}
 
-  /* APP NAVIGATION TABS (+ NEW TASK ON LEFT SIDE) */
   .app-nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
   .app-nav .wrap{display:flex;gap:8px;padding-block:10px}
   .nav-tab{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
@@ -62,12 +62,26 @@
   .field{display:grid;gap:5px;min-width:0}
   .field+.field,.pair+.field,.field+.pair,.pair+.pair{margin-top:12px}
   .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .lbl-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
   label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   input[type=text],input[type=date],textarea{
     width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;
     background:var(--field);color:var(--ink);font:inherit;font-size:16px}
   input[readonly]{font-weight:700;color:var(--accent);border-style:dashed}
-  textarea{height:120px;resize:none;overflow-y:scroll;line-height:1.45}
+  textarea{height:110px;resize:none;overflow-y:scroll;line-height:1.45}
+
+  .mic-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--accent);border-radius:99px;background:var(--field);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer}
+  .mic-btn.listening{background:#fee2e2;color:#b91c1c;border-color:#dc2626;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+  /* WHATSAPP STYLE VOICE NOTE RECORDER & PLAYER */
+  .vn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+  .vn-rec-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--gold);border-radius:99px;background:#fff7ed;color:#c2410c;font-size:13px;font-weight:700;cursor:pointer}
+  .vn-rec-btn.recording{background:#dc2626;color:#fff;border-color:#dc2626;animation:pulse 1s infinite}
+  .vn-preview{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin-top:6px;max-width:100%}
+  .vn-preview audio{height:34px;max-width:230px}
+  .vn-del-btn{border:0;background:#fee2e2;color:#b91c1c;border-radius:99px;width:24px;height:24px;font-weight:700;cursor:pointer}
+  .thread-audio{margin-top:6px;width:100%;max-width:280px;height:36px;display:block}
 
   .note-row{display:flex;gap:8px;align-items:center}
   .note-row input{flex:1}
@@ -79,7 +93,6 @@
   .btn{width:100%;padding:14px 16px;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
   .btn.save{background:var(--navy-btn);color:var(--navy-btn-ink)}
   .btn.reset{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:15px;font-weight:600;padding:11px}
-  .btn.reset.armed{color:var(--danger);border-color:var(--danger)}
   .btn[disabled]{opacity:.6;cursor:progress}
 
   .next{border:2px solid var(--wa);border-radius:10px;padding:14px;background:var(--surface);margin-top:12px}
@@ -91,14 +104,12 @@
   .live-clock-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--field);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
   .note-content-pill{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 
-  /* STATUS BUTTON COLOURS: Completed = Green, In-Progress = Amber/Gold, Pending = Light Red */
   .status-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
   .st-opt{padding:10px 8px;border:2px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font-weight:700;font-size:14px;text-align:center;cursor:pointer}
   .st-opt.active[data-st="Completed"]{border-color:#157a3d;background:rgba(21,122,61,.14);color:#157a3d}
   .st-opt.active[data-st="In-Progress"]{border-color:#b87414;background:rgba(212,162,52,.22);color:#9a5d08}
   .st-opt.active[data-st="Pending"]{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
 
-  /* STATUS BADGE COLOURS: Completed = Green, In-Progress = Amber/Gold, Pending = Light Red */
   .st-badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
   .st-Completed{background:#dcfce7;color:#15803d}
   .st-In-Progress{background:#fef3c7;color:#b45309}
@@ -116,7 +127,7 @@
   .c-thumb{position:relative;width:74px;height:74px;border-radius:8px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
   .c-thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .c-thumb .rm-p{position:absolute;top:2px;right:2px;background:rgba(179,57,43,.92);color:#fff;border:0;border-radius:99px;width:20px;height:20px;font-size:12px;font-weight:700;cursor:pointer;line-height:1}
-  .add-photo-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px dashed var(--accent);border-radius:8px;background:var(--field);color:var(--accent);font-size:13px;font-weight:700;cursor:pointer}
+  .add-photo-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px dashed var(--accent);border-radius:8px;background:var(--field);color:var(--accent);font-size:13px;font-weight:700;cursor:pointer}
 
   #lb{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 12px}
   #lb img{max-width:100%;max-height:100%;object-fit:contain}
@@ -170,10 +181,27 @@
   </section>
 
   <section class="panel">
-    <h2>Description</h2>
+    <h2>Description, Voice Note &amp; Photos</h2>
     <div class="field">
-      <label for="desc">Action Points &amp; Details</label>
-      <textarea id="desc" placeholder="Write complete task or follow-up details here..."></textarea>
+      <div class="lbl-row">
+        <label for="desc">Action Points &amp; Details</label>
+        <button type="button" class="mic-btn" id="micDesc">🎤 Bol Kar Likhein</button>
+      </div>
+      <textarea id="desc" placeholder="Type karein ya 'Bol Kar Likhein' dabakar bolein..."></textarea>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label>WhatsApp Style Voice Note (Optional)</label>
+      <div id="taskVoiceMount"></div>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label>Attach Photo(s) (Optional)</label>
+      <div>
+        <input type="file" id="taskPhotoInp" accept="image/*" multiple hidden>
+        <button type="button" class="add-photo-btn" id="btnAddTaskPhoto">+ Upload Photo(s)</button>
+      </div>
+      <div class="c-photo-bar" id="taskPhotoPrev"></div>
     </div>
   </section>
 
@@ -229,6 +257,14 @@
     <h2>Task Summary</h2>
     <p class="hint" id="vMsg">Loading task...</p>
     <img id="vImg" class="vimg" alt="Action follow-up summary" hidden>
+    <div id="vTaskVoiceWrap" hidden style="margin-bottom:12px">
+      <label>Task Voice Note</label>
+      <audio id="vTaskAudio" controls class="thread-audio"></audio>
+    </div>
+    <div id="vTaskPhotosWrap" hidden style="margin-bottom:12px">
+      <label>Task Attached Photos</label>
+      <div class="c-photo-bar" id="vTaskPhotosBar"></div>
+    </div>
     <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0">
       <a id="vDl" class="vbtn" href="#" hidden>Download image</a>
     </p>
@@ -250,6 +286,7 @@
   var $=function(id){return document.getElementById(id)};
   var currentTaskNo='', savedToken='', savedThreadLink='', lastBlob=null;
   var allDashboardTasks=[], dashFilter='ALL';
+  var taskPendingPhotos=[];
 
   function makeToken(){
     var a=new Uint8Array(10);crypto.getRandomValues(a);
@@ -274,6 +311,148 @@
   function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200)}
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])})}
 
+  // 1. Speech-to-Text Helper
+  function attachVoiceInput(btn, targetInput, onChangeCb){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      btn.addEventListener('click',function(){
+        targetInput.focus();
+        toast('Keyboard par niche mic (🎤) dabakar bol kar likhein.');
+      });
+      return;
+    }
+    var rec=null, active=false;
+    btn.addEventListener('click',function(){
+      if(active && rec){ rec.stop(); return; }
+      rec = new SR();
+      rec.lang = 'hi-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = function(){
+        active=true; btn.classList.add('listening'); btn.textContent='🔴 Sun raha hoon...';
+      };
+      rec.onresult = function(ev){
+        var spoken = ev.results[0][0].transcript;
+        var cur = targetInput.value.trim();
+        targetInput.value = cur ? (cur + ' ' + spoken) : spoken;
+        if(onChangeCb) onChangeCb();
+        toast('Voice added!');
+      };
+      rec.onerror = function(){
+        toast('Voice clear nahi aaya, dobara bolein ya keyboard mic use karein.');
+      };
+      rec.onend = function(){
+        active=false; btn.classList.remove('listening'); btn.textContent='🎤 Bol Kar Likhein';
+      };
+      rec.start();
+    });
+  }
+
+  // 2. WhatsApp Style Voice Note Recorder Component
+  function createVoiceNoteWidget(mountEl, onChangeCb){
+    var audioDataUrl = '';
+    var mediaRec = null, chunks = [], timerInt = null, secCount = 0;
+
+    var bar = document.createElement('div');
+    bar.className = 'vn-bar';
+    var recBtn = document.createElement('button');
+    recBtn.type = 'button';
+    recBtn.className = 'vn-rec-btn';
+    recBtn.textContent = '🎙️ Record Voice Note';
+    bar.appendChild(recBtn);
+
+    var prevBox = document.createElement('div');
+    prevBox.className = 'vn-preview';
+    prevBox.hidden = true;
+    var audioEl = document.createElement('audio');
+    audioEl.controls = true;
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'vn-del-btn';
+    delBtn.textContent = '×';
+    delBtn.title = 'Delete Voice Note';
+    prevBox.appendChild(audioEl);
+    prevBox.appendChild(delBtn);
+
+    mountEl.appendChild(bar);
+    mountEl.appendChild(prevBox);
+
+    function stopTimer(){
+      clearInterval(timerInt);
+      secCount = 0;
+    }
+
+    delBtn.addEventListener('click', function(){
+      audioDataUrl = '';
+      audioEl.removeAttribute('src');
+      prevBox.hidden = true;
+      recBtn.textContent = '🎙️ Record Voice Note';
+      if(onChangeCb) onChangeCb();
+    });
+
+    recBtn.addEventListener('click', async function(){
+      if(mediaRec && mediaRec.state === 'recording'){
+        mediaRec.stop();
+        return;
+      }
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        toast('Is browser mein audio recording supported nahi hai.');
+        return;
+      }
+      try{
+        var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        chunks = [];
+        var mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+        mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+
+        mediaRec.ondataavailable = function(e){ if(e.data && e.data.size > 0) chunks.push(e.data); };
+        mediaRec.onstop = function(){
+          stopTimer();
+          recBtn.classList.remove('recording');
+          recBtn.textContent = '🎙️ Re-record Voice Note';
+          stream.getTracks().forEach(function(t){ t.stop(); });
+
+          var blob = new Blob(chunks, { type: mediaRec.mimeType || 'audio/webm' });
+          var reader = new FileReader();
+          reader.onloadend = function(){
+            audioDataUrl = reader.result;
+            audioEl.src = audioDataUrl;
+            prevBox.hidden = false;
+            if(onChangeCb) onChangeCb();
+            toast('Voice note ready! Play karke sun sakte hain.');
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRec.start();
+        recBtn.classList.add('recording');
+        secCount = 0;
+        recBtn.textContent = '⏹ Stop (00:00)';
+        timerInt = setInterval(function(){
+          secCount++;
+          var m = Math.floor(secCount / 60), s = secCount % 60;
+          recBtn.textContent = '⏹ Stop (' + pad(m) + ':' + pad(s) + ')';
+          if(secCount >= 120) mediaRec.stop(); // Max 2 mins
+        }, 1000);
+      }catch(err){
+        toast('Microphone permission allow karein.');
+      }
+    });
+
+    return {
+      getDataUrl: function(){ return audioDataUrl; },
+      clear: function(){
+        audioDataUrl = '';
+        audioEl.removeAttribute('src');
+        prevBox.hidden = true;
+        recBtn.textContent = '🎙️ Record Voice Note';
+      }
+    };
+  }
+
+  var taskVoiceCtrl = createVoiceNoteWidget($('taskVoiceMount'), onEdit);
+  attachVoiceInput($('micDesc'), $('desc'), onEdit);
+
   // Real-time clock updater
   $('startDate').value=todayISO();
   function updateLiveClocks(){
@@ -283,7 +462,7 @@
   updateLiveClocks();
   setInterval(updateLiveClocks, 1000);
 
-  // Navigation between New Task (Left), All Tasks Dashboard (Right), and Thread Viewer
+  // Navigation
   function showScreen(name){
     $('formMain').hidden = (name !== 'new');
     $('dashView').hidden = (name !== 'dash');
@@ -319,7 +498,6 @@
     $('fltCompleted').textContent = 'Completed ('+cCom+')';
   }
 
-  // Dashboard Rendering & Filtering
   function renderDashboardList(){
     updateFilterCounts();
     var box=$('dashList');
@@ -389,8 +567,8 @@
     });
   });
 
-  // Unlimited Notes Builder
-  var notesData = ['', ''];
+  // DEFAULT ONLY NOTE 1
+  var notesData = [''];
   function onEdit(){
     if(currentTaskNo){
       savedThreadLink='';currentTaskNo='';savedToken='';
@@ -428,6 +606,39 @@
   $('btnAddNote').addEventListener('click',function(){notesData.push('');renderNotesInputs();onEdit()});
   renderNotesInputs();
   ['startDate','responsible','desc'].forEach(function(id){$(id).addEventListener('input',onEdit)});
+
+  // Main Form Photo Upload
+  function renderTaskPhotoPreviews(){
+    var prev=$('taskPhotoPrev');
+    prev.innerHTML='';
+    taskPendingPhotos.forEach(function(u, k){
+      var box=document.createElement('div');box.className='c-thumb';
+      var im=document.createElement('img');im.src=u;im.addEventListener('click',function(){openLb(u)});
+      var rm=document.createElement('button');rm.type='button';rm.className='rm-p';rm.textContent='×';
+      rm.addEventListener('click',function(e){e.stopPropagation();taskPendingPhotos.splice(k,1);renderTaskPhotoPreviews();onEdit()});
+      box.appendChild(im);box.appendChild(rm);prev.appendChild(box);
+    });
+  }
+  $('btnAddTaskPhoto').addEventListener('click',function(){$('taskPhotoInp').click()});
+  $('taskPhotoInp').addEventListener('change',function(){
+    onEdit();
+    Array.from($('taskPhotoInp').files||[]).forEach(function(file){
+      var r=new FileReader();
+      r.onload=function(){
+        var img=new Image();
+        img.onload=function(){
+          var max=1200,s=Math.min(1,max/Math.max(img.width,img.height));
+          var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          taskPendingPhotos.push(c.toDataURL('image/jpeg',0.82));
+          renderTaskPhotoPreviews();
+        };
+        img.src=r.result;
+      };
+      r.readAsDataURL(file);
+    });
+    $('taskPhotoInp').value='';
+  });
 
   function getFilledNotes(){
     return notesData.map(function(n, idx){return (n||'').trim() || ('Note '+(idx+1))});
@@ -520,6 +731,7 @@
 
       var cvInit=await buildCanvas(link, 'Assigned in Sheet', exactEntryTime);
       var imgBase64=cvInit.toDataURL('image/jpeg',0.88).split(',')[1];
+      var extraB64s=taskPendingPhotos.map(function(dUrl){return dUrl.split(',')[1]});
 
       var payload={
         notes:getFilledNotes(),
@@ -528,7 +740,9 @@
         description:$('desc').value.trim(),
         token:token,
         link:link,
-        image:imgBase64
+        image:imgBase64,
+        taskPhotos:extraB64s,
+        taskVoice:taskVoiceCtrl.getDataUrl()
       };
       var res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       var out=await res.json();
@@ -578,9 +792,11 @@
   });
 
   $('btnReset').addEventListener('click',function(){
-    notesData=['',''];renderNotesInputs();
+    notesData=[''];renderNotesInputs();
     ['responsible','desc'].forEach(function(id){$(id).value=''});
     $('startDate').value=todayISO();
+    taskPendingPhotos=[];renderTaskPhotoPreviews();
+    taskVoiceCtrl.clear();
     savedThreadLink='';currentTaskNo='';savedToken='';
     $('taskNo').value='Auto-generated on Save';
     updateLiveClocks();
@@ -615,6 +831,11 @@
         var txt=document.createElement('div');
         txt.className='tree-text';txt.textContent=u.remarks;
         card.appendChild(txt);
+      }
+      if(u.voiceNote){
+        var au=document.createElement('audio');
+        au.controls=true;au.className='thread-audio';au.src=u.voiceNote;
+        card.appendChild(au);
       }
       if(u.photos && u.photos.length){
         var pBar=document.createElement('div');
@@ -675,8 +896,22 @@
       pair.appendChild(fDate);pair.appendChild(fTime);sec.appendChild(pair);
 
       var fRem=document.createElement('div');fRem.className='field';
-      fRem.innerHTML='<label>Remarks / Action Update (Optional)</label><textarea class="n-rem" style="height:78px" placeholder="Write action update..."></textarea>';
+      var remLblRow=document.createElement('div');remLblRow.className='lbl-row';
+      var remLbl=document.createElement('label');remLbl.textContent='Remarks / Action Update (Optional)';
+      var remMic=document.createElement('button');remMic.type='button';remMic.className='mic-btn';remMic.textContent='🎤 Bol Kar Likhein';
+      remLblRow.appendChild(remLbl);remLblRow.appendChild(remMic);
+      var remTa=document.createElement('textarea');remTa.className='n-rem';remTa.style.height='78px';
+      remTa.placeholder='Type karein ya Bol Kar Likhein dabakar bolein...';
+      fRem.appendChild(remLblRow);fRem.appendChild(remTa);
       sec.appendChild(fRem);
+      attachVoiceInput(remMic, remTa, null);
+
+      var fVn=document.createElement('div');fVn.className='field';
+      fVn.innerHTML='<label>Voice Note (Optional)</label>';
+      var vnMount=document.createElement('div');
+      fVn.appendChild(vnMount);
+      sec.appendChild(fVn);
+      var noteVoiceCtrl = createVoiceNoteWidget(vnMount, null);
 
       var fPh=document.createElement('div');fPh.className='field';
       var phInp=document.createElement('input');phInp.type='file';phInp.accept='image/*';phInp.multiple=true;phInp.hidden=true;
@@ -737,9 +972,10 @@
 
       btnSaveUpd.addEventListener('click',async function(){
         var uName=fUser.querySelector('.n-user').value.trim();
-        var rem=fRem.querySelector('.n-rem').value.trim();
+        var rem=remTa.value.trim();
         var dVal=dateInp.value;
         var tReq=timeInp.value.trim();
+        var vNoteData=noteVoiceCtrl.getDataUrl();
 
         if(!uName){toast('Please enter Your Name / Dept');return}
         if(!dVal){toast('Please select a date');return}
@@ -763,7 +999,8 @@
               statusDate:dVal,
               timeRequired:tReq,
               remarks:rem,
-              images:b64s
+              images:b64s,
+              voiceNote:vNoteData
             })
           });
           var out=await res.json();
@@ -780,13 +1017,15 @@
             statusDate:out.statusDate || fmtDate(dVal),
             timeRequired:tReq,
             remarks:rem,
-            photos:localPh
+            photos:localPh,
+            voiceNote:vNoteData
           });
           listContainer.innerHTML='';
           renderNoteUpdatesList(noteLabel, listContainer);
 
-          fRem.querySelector('.n-rem').value='';
+          remTa.value='';
           timeInp.value='';pendingImgs=[];renderPreviews();
+          noteVoiceCtrl.clear();
           toast('Saved '+noteLabel+' ('+out.threadNo+')!');
         }catch(err){
           toast('Error: '+((err&&err.message)||'Could not save'));
@@ -808,6 +1047,10 @@
     $('vMsg').textContent='Loading task...';
     $('vImg').hidden=true;
     $('vDl').hidden=true;
+    $('vTaskVoiceWrap').hidden=true;
+    $('vTaskAudio').removeAttribute('src');
+    $('vTaskPhotosWrap').hidden=true;
+    $('vTaskPhotosBar').innerHTML='';
     $('perNoteThreadsContainer').innerHTML='';
 
     fetch(API_URL+'?r='+encodeURIComponent(token))
@@ -826,12 +1069,24 @@
         }else{
           $('vMsg').textContent=(loadedTask.notes[0]||'')+' — '+loadedTask.responsible+' (Start: '+loadedTask.startDate+'): '+loadedTask.description;
         }
+        if(o.taskVoice){
+          $('vTaskVoiceWrap').hidden=false;
+          $('vTaskAudio').src=o.taskVoice;
+        }
+        if(o.taskPhotos && o.taskPhotos.length){
+          $('vTaskPhotosWrap').hidden=false;
+          o.taskPhotos.forEach(function(p){
+            var th=document.createElement('div');th.className='c-thumb';
+            var im=document.createElement('img');im.src=p.base64;
+            th.addEventListener('click',function(){openLb(p.base64)});
+            th.appendChild(im);$('vTaskPhotosBar').appendChild(th);
+          });
+        }
         buildPerNoteSections();
       })
       .catch(function(e){$('vMsg').textContent='Could not open task: '+((e&&e.message)||'Check internet')});
   }
 
-  // Initial Boot (Opens + New Task on Left by Default)
   var initToken=null;
   try{initToken=new URLSearchParams(location.search).get('r')}catch(e){}
   if(initToken){
