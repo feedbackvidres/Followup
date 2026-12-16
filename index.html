@@ -10,165 +10,388 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f4c5c'/><rect x='26' y='26' width='460' height='460' rx='92' fill='none' stroke='%23e36414' stroke-width='16'/><rect x='128' y='112' width='256' height='288' rx='32' fill='%23ffffff'/><path d='M184 216l40 40 104-104' fill='none' stroke='%23e36414' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/><line x1='180' y1='318' x2='332' y2='318' stroke='%230f4c5c' stroke-width='22' stroke-linecap='round'/></svg>">
 <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f4c5c'/><rect x='26' y='26' width='460' height='460' rx='92' fill='none' stroke='%23e36414' stroke-width='16'/><rect x='128' y='112' width='256' height='288' rx='32' fill='%23ffffff'/><path d='M184 216l40 40 104-104' fill='none' stroke='%23e36414' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/><line x1='180' y1='318' x2='332' y2='318' stroke='%230f4c5c' stroke-width='22' stroke-linecap='round'/></svg>">
 <title>Action &amp; Follow-up Tracker</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700&display=swap">
 <style>
   :root{color-scheme:light}
   img{max-width:100%}
   [hidden]{display:none!important}
-  .vbtn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--navy-btn);color:var(--navy-btn-ink);font-weight:700;text-decoration:none;border:0;font:inherit;cursor:pointer}
-  .vimg{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px}
-  .next .actbtn{width:100%;padding:14px 16px;border:0;border-radius:10px;background:var(--wa);color:var(--wa-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
   :root{
-    --bg:#edf3f5; --surface:#ffffff; --ink:#10252b; --muted:#4b6770; --line:#c9dce2; --field:#f3f8fa;
-    --head:#0f4c5c; --head-ink:#ffffff; --head-sub:#bfe0e8; --gold:#e36414;
-    --accent:#0f4c5c; --accent-ink:#ffffff; --navy-btn:#0f4c5c; --navy-btn-ink:#ffffff;
-    --wa:#157a3d; --wa-ink:#ffffff; --danger:#b3392b; --scrim:rgba(5,14,18,.94);
+    --bg:#eef4f6;
+    --surface:#ffffff;
+    --ink:#0f242b;
+    --muted:#516d77;
+    --line:#d5e4e8;
+    --field:#f6fafb;
+    --teal:#0f4c5c;
+    --teal-mid:#18687d;
+    --teal-soft:#e4f2f5;
+    --orange:#e36414;
+    --orange-soft:#fff4ed;
+    --indigo:#3b4998;
+    --indigo-soft:#eef1fb;
+    --emerald:#127c47;
+    --emerald-soft:#e6f7ee;
+    --amber:#b45309;
+    --amber-soft:#fef3c7;
+    --red:#b91c1c;
+    --red-soft:#fee2e2;
+    --scrim:rgba(7,18,24,.88);
+    --shadow:0 8px 24px rgba(15,76,92,.08);
     --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-    --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.45}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#e5eff2 0%,#f4f8f9 100%);
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.5;
+  }
   .wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-  .masthead{background:var(--head);color:var(--head-ink);border-bottom:5px solid var(--gold)}
-  .masthead .wrap{padding-block:18px 14px}
-  .masthead h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,7.5vw,38px);letter-spacing:.06em;line-height:1.05}
-  .masthead p{margin:4px 0 0;font-size:13px;letter-spacing:.03em;color:var(--head-sub)}
+  /* MODERN GRADIENT HEADER */
+  .masthead{
+    background:linear-gradient(135deg,#0b3b47 0%,#0f4c5c 55%,#196a80 100%);
+    color:#ffffff;
+    border-bottom:4px solid var(--orange);
+    box-shadow:0 4px 16px rgba(11,59,71,.2);
+  }
+  .masthead .wrap{
+    padding-block:16px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .brand-box{display:flex;align-items:center;gap:12px}
+  .brand-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:rgba(255,255,255,.12);
+    border:1.5px solid var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;flex-shrink:0;
+  }
+  .masthead h1{
+    margin:0;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(24px,6.5vw,34px);
+    letter-spacing:.05em;
+    line-height:1.05;
+  }
+  .masthead p{margin:3px 0 0;font-size:12px;color:#cde6ed;font-weight:500}
 
-  .app-nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-  .app-nav .wrap{display:flex;gap:8px;padding-block:10px}
-  .nav-tab{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
-  .nav-tab.active{background:var(--head);color:#fff;border-color:var(--head)}
+  .hdr-tools{display:flex;gap:6px;flex-shrink:0}
+  .hdr-pill{
+    padding:7px 11px;
+    border-radius:99px;
+    border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    font:inherit;font-size:12px;font-weight:700;
+    cursor:pointer;
+    backdrop-filter:blur(4px);
+  }
+  .hdr-pill.muted{opacity:.65;background:rgba(0,0,0,.2)}
 
-  main.wrap{padding-block:16px 40px;display:grid;gap:16px}
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
-  .panel h2{margin:0 0 12px;font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-align:left}
+  /* SEGMENTED NAVIGATION TABS */
+  .app-nav{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:30;
+  }
+  .app-nav .wrap{display:flex;gap:10px;padding-block:10px}
+  .nav-tab{
+    flex:1;padding:11px 14px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    background:var(--field);
+    color:var(--muted);
+    font:inherit;font-size:14px;font-weight:700;
+    cursor:pointer;text-align:center;
+    transition:all .15s ease;
+  }
+  .nav-tab.active{
+    background:linear-gradient(135deg,var(--teal),var(--teal-mid));
+    color:#fff;
+    border-color:var(--teal);
+    box-shadow:0 4px 12px rgba(15,76,92,.22);
+  }
 
-  .filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .flt-pill{padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--field);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
-  .flt-pill.active{background:var(--head);color:#fff;border-color:var(--head)}
-  .search-box{margin-bottom:12px}
+  main.wrap{padding-block:18px 44px;display:grid;gap:18px}
 
-  .task-card{border:1px solid var(--line);border-left:5px solid var(--head);border-radius:10px;padding:14px;background:var(--surface);cursor:pointer;transition:transform .1s}
-  .task-card:active{transform:scale(.99)}
-  .task-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-  .task-no-tag{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--head);letter-spacing:.04em}
-  .task-meta-line{font-size:13px;color:var(--muted);margin-bottom:8px}
-  .task-notes-preview{background:var(--field);border-radius:6px;padding:8px 10px;font-size:14px;margin-bottom:8px}
-  .task-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--accent);font-weight:700}
+  /* ATTRACTIVE COLOUR-ACCENTED CARDS */
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    min-width:0;
+    box-shadow:var(--shadow);
+  }
+  .panel.card-teal{border-top:4px solid var(--teal)}
+  .panel.card-orange{border-top:4px solid var(--orange)}
+  .panel.card-indigo{border-top:4px solid var(--indigo)}
 
-  .field{display:grid;gap:5px;min-width:0}
-  .field+.field,.pair+.field,.field+.pair,.pair+.pair{margin-top:12px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+  .sec-title{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+  .sec-badge{
+    width:30px;height:30px;border-radius:9px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:15px;
+  }
+  .bg-teal{background:var(--teal-soft);color:var(--teal)}
+  .bg-orange{background:var(--orange-soft);color:var(--orange)}
+  .bg-indigo{background:var(--indigo-soft);color:var(--indigo)}
+
+  /* FORM INPUTS */
+  .field{display:grid;gap:6px;min-width:0}
+  .field+.field,.pair+.field,.field+.pair,.pair+.pair{margin-top:14px}
   .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-  .lbl-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .lbl-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+  label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
   input[type=text],input[type=date],textarea{
-    width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;
-    background:var(--field);color:var(--ink);font:inherit;font-size:16px}
-  input[readonly]{font-weight:700;color:var(--accent);border-style:dashed}
-  textarea{height:110px;resize:none;overflow-y:scroll;line-height:1.45}
+    width:100%;min-width:0;padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    background:var(--field);
+    color:var(--ink);
+    font:inherit;font-size:15px;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  input[type=text]:focus,input[type=date]:focus,textarea:focus{
+    outline:none;
+    border-color:var(--teal);
+    background:#ffffff;
+    box-shadow:0 0 0 3px rgba(15,76,92,.12);
+  }
+  input[readonly]{
+    font-weight:700;
+    color:var(--teal);
+    background:var(--teal-soft);
+    border:1.5px dashed #8eb8c4;
+  }
+  textarea{height:108px;resize:none;overflow-y:auto;line-height:1.48}
 
-  .mic-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--accent);border-radius:99px;background:var(--field);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer}
-  .mic-btn.listening{background:#fee2e2;color:#b91c1c;border-color:#dc2626;animation:pulse 1s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-
-  /* WHATSAPP STYLE VOICE NOTE RECORDER & PLAYER */
-  .vn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
-  .vn-rec-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--gold);border-radius:99px;background:#fff7ed;color:#c2410c;font-size:13px;font-weight:700;cursor:pointer}
-  .vn-rec-btn.recording{background:#dc2626;color:#fff;border-color:#dc2626;animation:pulse 1s infinite}
-  .vn-preview{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin-top:6px;max-width:100%}
-  .vn-preview audio{height:34px;max-width:230px}
-  .vn-del-btn{border:0;background:#fee2e2;color:#b91c1c;border-radius:99px;width:24px;height:24px;font-weight:700;cursor:pointer}
-  .thread-audio{margin-top:6px;width:100%;max-width:280px;height:36px;display:block}
-
+  /* NOTE BUILDER */
   .note-row{display:flex;gap:8px;align-items:center}
   .note-row input{flex:1}
-  .rm-note-btn{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--danger);font-weight:700;cursor:pointer}
-  .add-note-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px dashed var(--accent);border-radius:8px;background:var(--field);color:var(--accent);font-weight:700;font-size:14px;cursor:pointer}
+  .rm-note-btn{padding:11px 14px;border:1.5px solid #fecaca;border-radius:11px;background:var(--red-soft);color:var(--red);font-weight:800;cursor:pointer}
+  .add-note-btn{
+    margin-top:12px;display:inline-flex;align-items:center;gap:6px;
+    padding:9px 15px;border:1.5px dashed var(--teal);border-radius:11px;
+    background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:13.5px;cursor:pointer;
+  }
 
-  .hint{margin:10px 0 0;font-size:13px;color:var(--muted)}
+  /* VOICE & MEDIA ZONES */
+  .media-zone{
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:12px;
+    background:linear-gradient(135deg,#f8fbfc 0%,#fff9f5 100%);
+  }
+  .tool-pills{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .mic-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 12px;border:1.5px solid var(--indigo);border-radius:99px;
+    background:var(--indigo-soft);color:var(--indigo);
+    font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .mic-btn.listening{background:var(--red-soft);color:var(--red);border-color:var(--red);animation:pulse 1s infinite}
+
+  .vn-rec-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border:1.5px solid var(--orange);border-radius:99px;
+    background:var(--orange-soft);color:#c2410c;
+    font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .vn-rec-btn.recording{background:#dc2626;color:#fff;border-color:#dc2626;animation:pulse 1s infinite}
+
+  .perm-shortcut-btn{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:6px 11px;border:1px solid #cbd5e1;border-radius:99px;
+    background:#ffffff;color:#334155;
+    font-size:11.5px;font-weight:700;cursor:pointer;
+  }
+
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+  .vn-preview{
+    display:flex;align-items:center;gap:8px;
+    background:#ffffff;border:1.5px solid var(--orange);border-radius:99px;
+    padding:4px 10px;margin-top:8px;max-width:100%;
+  }
+  .vn-preview audio{height:34px;max-width:230px}
+  .vn-del-btn{border:0;background:var(--red-soft);color:var(--red);border-radius:99px;width:24px;height:24px;font-weight:800;cursor:pointer}
+  .thread-audio{margin-top:8px;width:100%;max-width:290px;height:36px;display:block}
+
+  .add-photo-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 15px;border:1.5px dashed var(--teal);border-radius:11px;
+    background:var(--teal-soft);color:var(--teal);
+    font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+
+  /* PRIMARY ACTION BUTTONS */
   .actions{display:grid;gap:10px}
-  .btn{width:100%;padding:14px 16px;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-  .btn.save{background:var(--navy-btn);color:var(--navy-btn-ink)}
-  .btn.reset{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:15px;font-weight:600;padding:11px}
+  .btn{
+    width:100%;padding:15px 18px;border:0;border-radius:14px;
+    font:inherit;font-size:16px;font-weight:800;letter-spacing:.02em;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .1s,box-shadow .15s;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn.save{
+    background:linear-gradient(135deg,#0f4c5c 0%,#14746f 100%);
+    color:#ffffff;
+    box-shadow:0 6px 18px rgba(15,76,92,.28);
+  }
+  .btn.reset{background:#ffffff;color:var(--muted);border:1.5px solid var(--line);font-size:14px;font-weight:700;padding:11px}
   .btn[disabled]{opacity:.6;cursor:progress}
 
-  .next{border:2px solid var(--wa);border-radius:10px;padding:14px;background:var(--surface);margin-top:12px}
-  .next p{margin:0 0 12px;font-size:15px}
+  .next{border:2px solid var(--emerald);border-radius:14px;padding:16px;background:var(--emerald-soft);margin-top:6px}
+  .next p{margin:0 0 12px;font-size:15px;color:#0b4f2d}
+  .vbtn{display:inline-block;padding:11px 16px;border-radius:11px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;cursor:pointer}
+  .next .actbtn{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#157a3d;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
-  .note-section{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface);margin-top:14px}
+  /* DASHBOARD & FILTER PILLS */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .flt-pill{padding:7px 13px;border:1.5px solid var(--line);border-radius:99px;background:var(--field);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+  .flt-pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .search-box{margin-bottom:12px}
+
+  .task-card{
+    border:1.5px solid var(--line);
+    border-left:6px solid var(--teal);
+    border-radius:14px;padding:15px;
+    background:#ffffff;cursor:pointer;
+    box-shadow:0 3px 10px rgba(15,76,92,.05);
+    transition:transform .1s;
+  }
+  .task-card.card-st-Pending{border-left-color:#dc2626}
+  .task-card.card-st-In-Progress{border-left-color:#d97706}
+  .task-card.card-st-Completed{border-left-color:#15803d}
+  .task-card:active{transform:scale(.99)}
+  .task-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .task-no-tag{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--teal);letter-spacing:.04em}
+  .task-meta-line{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .task-notes-preview{background:var(--field);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;margin-bottom:9px}
+  .task-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--orange);font-weight:700}
+
+  /* PER-NOTE THREAD SECTIONS */
+  .note-section{border:1.5px solid var(--line);border-top:4px solid var(--indigo);border-radius:16px;padding:16px;background:var(--surface);box-shadow:var(--shadow)}
   .note-section-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
-  .note-section-title{margin:0;font-family:var(--font-display);font-size:17px;letter-spacing:.05em;color:var(--head)}
-  .live-clock-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--field);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
-  .note-content-pill{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+  .note-section-title{margin:0;font-size:16px;font-weight:800;color:var(--indigo)}
+  .live-clock-pill{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);border:1px solid #b5d6df;padding:3px 10px;border-radius:99px}
+  .note-content-pill{background:var(--indigo-soft);border:1px solid #c7d2fe;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;color:#1e293b;margin-bottom:14px}
 
+  /* STATUS OPTIONS & BADGES */
   .status-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-  .st-opt{padding:10px 8px;border:2px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font-weight:700;font-size:14px;text-align:center;cursor:pointer}
-  .st-opt.active[data-st="Completed"]{border-color:#157a3d;background:rgba(21,122,61,.14);color:#157a3d}
-  .st-opt.active[data-st="In-Progress"]{border-color:#b87414;background:rgba(212,162,52,.22);color:#9a5d08}
-  .st-opt.active[data-st="Pending"]{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
+  .st-opt{padding:11px 8px;border:2px solid var(--line);border-radius:11px;background:var(--field);color:var(--ink);font-weight:700;font-size:13.5px;text-align:center;cursor:pointer}
+  .st-opt.active[data-st="Completed"]{border-color:#15803d;background:var(--emerald-soft);color:#15803d}
+  .st-opt.active[data-st="In-Progress"]{border-color:#d97706;background:var(--amber-soft);color:#b45309}
+  .st-opt.active[data-st="Pending"]{border-color:#dc2626;background:var(--red-soft);color:#b91c1c}
 
-  .st-badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-  .st-Completed{background:#dcfce7;color:#15803d}
-  .st-In-Progress{background:#fef3c7;color:#b45309}
-  .st-Pending{background:#fee2e2;color:#b91c1c}
+  .st-badge{padding:4px 11px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  .st-Completed{background:var(--emerald-soft);color:#15803d}
+  .st-In-Progress{background:var(--amber-soft);color:#b45309}
+  .st-Pending{background:var(--red-soft);color:#b91c1c}
 
-  .form-badge{display:inline-block;background:var(--head);color:#fff;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.04em;margin-bottom:10px}
-  .thread-no-badge{background:var(--head);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
-  .tree-card{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px}
+  .form-badge{display:inline-block;background:var(--teal);color:#fff;padding:5px 13px;border-radius:99px;font-weight:700;font-size:13.5px;letter-spacing:.04em}
+  .thread-no-badge{background:var(--indigo);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+  .tree-card{background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:10px}
   .tree-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px}
   .tree-user{font-weight:700;color:var(--ink);font-size:14px}
-  .tree-detail-box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
-  .tree-text{margin:4px 0 8px;font-size:15px;white-space:pre-wrap}
+  .tree-detail-box{background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .tree-text{margin:4px 0 8px;font-size:14.5px;white-space:pre-wrap}
 
   .c-photo-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .c-thumb{position:relative;width:74px;height:74px;border-radius:8px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+  .c-thumb{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line);cursor:pointer}
   .c-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .c-thumb .rm-p{position:absolute;top:2px;right:2px;background:rgba(179,57,43,.92);color:#fff;border:0;border-radius:99px;width:20px;height:20px;font-size:12px;font-weight:700;cursor:pointer;line-height:1}
-  .add-photo-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px dashed var(--accent);border-radius:8px;background:var(--field);color:var(--accent);font-size:13px;font-weight:700;cursor:pointer}
+  .c-thumb .rm-p{position:absolute;top:2px;right:2px;background:rgba(185,28,28,.92);color:#fff;border:0;border-radius:99px;width:20px;height:20px;font-size:12px;font-weight:800;cursor:pointer;line-height:1}
+  .vimg{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:12px}
+  .hint{margin:8px 0 0;font-size:13px;color:var(--muted)}
 
-  #lb{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 12px}
+  /* MICROPHONE PERMISSION GUIDE MODAL */
+  .modal-bg{
+    position:fixed;inset:0;z-index:70;
+    background:rgba(9,24,30,.75);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;
+  }
+  .modal-card{
+    background:#ffffff;
+    border-top:5px solid var(--orange);
+    border-radius:18px;
+    max-width:440px;width:100%;
+    padding:20px;
+    box-shadow:0 16px 40px rgba(0,0,0,.28);
+  }
+  .modal-card h3{margin:0 0 8px;font-size:18px;color:var(--teal)}
+  .modal-steps{margin:12px 0;padding-left:18px;font-size:14px;color:var(--ink);display:grid;gap:8px}
+  .modal-actions{display:flex;gap:8px;margin-top:16px}
+  .modal-actions button{flex:1;padding:11px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:0}
+
+  #lb{position:fixed;inset:0;z-index:60;background:var(--scrim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 12px}
   #lb img{max-width:100%;max-height:100%;object-fit:contain}
   #lbClose{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;background:#ffffff26;color:#fff;cursor:pointer}
-  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:#09252e;color:#fff;border:1px solid #265969;padding:10px 16px;border-radius:99px;font-size:14px;text-align:center}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;max-width:calc(100% - 32px);background:#0b3b47;color:#fff;border:1.5px solid var(--orange);padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:600;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap">
-    <h1>ACTION &amp; FOLLOW-UP TRACKER</h1>
-    <p>All Tasks, Notes &amp; Live Follow-up Threads in One App</p>
+    <div class="brand-box">
+      <div class="brand-icon">📋</div>
+      <div>
+        <h1>ACTION &amp; FOLLOW-UP TRACKER</h1>
+        <p>Smart Task Management, Voice Notes &amp; Live Tracking</p>
+      </div>
+    </div>
+    <div class="hdr-tools">
+      <button type="button" class="hdr-pill" id="btnVoiceToggle" title="Toggle Voice Announcements">🔊 Voice On</button>
+    </div>
   </div>
 </header>
 
 <nav class="app-nav">
   <div class="wrap">
-    <button type="button" class="nav-tab active" id="tabNew">+ New Task</button>
-    <button type="button" class="nav-tab" id="tabDash">All Tasks</button>
+    <button type="button" class="nav-tab active" id="tabNew">✨ + New Task</button>
+    <button type="button" class="nav-tab" id="tabDash">📊 All Tasks</button>
   </div>
 </nav>
 
 <!-- VIEW 1: NEW TASK FORM -->
 <main class="wrap" id="formMain">
-  <section class="panel">
-    <h2>Create New Action Task</h2>
+  <section class="panel card-teal">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-badge bg-teal">📌</span> Task Details</h2>
+      <span class="live-clock-pill" id="hdrClockPill">Live</span>
+    </div>
+
     <div class="pair">
       <div class="field">
         <label for="taskNo">Task No.</label>
         <input type="text" id="taskNo" value="Auto-generated on Save" readonly>
       </div>
       <div class="field">
-        <label for="liveDateTime">Entry Date &amp; Time (Real-Time)</label>
+        <label for="liveDateTime">Entry Date &amp; Time</label>
         <input type="text" id="liveDateTime" readonly>
       </div>
     </div>
     <div class="pair">
       <div class="field">
         <label for="responsible">Responsible Person</label>
-        <input type="text" id="responsible" placeholder="Name / Department">
+        <input type="text" id="responsible" placeholder="Enter Name or Department">
       </div>
       <div class="field">
         <label for="startDate">Follow-up Start Date</label>
@@ -176,22 +399,26 @@
       </div>
     </div>
 
-    <div id="notesList" style="margin-top:12px"></div>
+    <div id="notesList" style="margin-top:14px"></div>
     <button type="button" class="add-note-btn" id="btnAddNote">+ Add Another Note</button>
   </section>
 
-  <section class="panel">
-    <h2>Description, Voice Note &amp; Photos</h2>
+  <section class="panel card-orange">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-badge bg-orange">🎙️</span> Description, Voice &amp; Photos</h2>
+      <button type="button" class="perm-shortcut-btn" id="btnOpenMicHelpMain">⚙️ Mic Permission</button>
+    </div>
+
     <div class="field">
       <div class="lbl-row">
         <label for="desc">Action Points &amp; Details</label>
-        <button type="button" class="mic-btn" id="micDesc">🎤 Bol Kar Likhein</button>
+        <button type="button" class="mic-btn" id="micDesc">🎤 Voice to Text</button>
       </div>
-      <textarea id="desc" placeholder="Type karein ya 'Bol Kar Likhein' dabakar bolein..."></textarea>
+      <textarea id="desc" placeholder="Type details here or tap 'Voice to Text' to speak..."></textarea>
     </div>
 
-    <div class="field" style="margin-top:14px">
-      <label>WhatsApp Style Voice Note (Optional)</label>
+    <div class="field media-zone" style="margin-top:14px">
+      <label>Voice Message (Audio Note - Optional)</label>
       <div id="taskVoiceMount"></div>
     </div>
 
@@ -199,7 +426,7 @@
       <label>Attach Photo(s) (Optional)</label>
       <div>
         <input type="file" id="taskPhotoInp" accept="image/*" multiple hidden>
-        <button type="button" class="add-photo-btn" id="btnAddTaskPhoto">+ Upload Photo(s)</button>
+        <button type="button" class="add-photo-btn" id="btnAddTaskPhoto">📷 Upload Photo(s)</button>
       </div>
       <div class="c-photo-bar" id="taskPhotoPrev"></div>
     </div>
@@ -207,11 +434,11 @@
 
   <div class="actions">
     <button class="btn save" id="btnSave" type="button">
-      <span id="saveLbl">Save Task to App</span>
+      <span id="saveLbl">✅ Save Task to App</span>
     </button>
 
     <div class="next" id="next" hidden>
-      <p><b>Saved! Task No: <span id="savedTaskNo"></span></b> — Added to App &amp; Google Drive.</p>
+      <p><b>Task Completed &amp; Saved! Task No: <span id="savedTaskNo"></span></b></p>
       <div style="display:grid;gap:8px">
         <button type="button" id="btnOpenSavedThread" class="vbtn" style="text-align:center;padding:12px">Open Task &amp; Update Note Status</button>
         <button type="button" id="btnShareImg" class="actbtn">Optional: Share on WhatsApp</button>
@@ -224,10 +451,10 @@
 
 <!-- VIEW 2: ALL TASKS DASHBOARD -->
 <main class="wrap" id="dashView" hidden>
-  <section class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h2 style="margin:0">All Action Tasks</h2>
-      <button type="button" id="btnRefreshDash" class="flt-pill" style="color:var(--accent)">↻ Refresh</button>
+  <section class="panel card-teal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 class="sec-title"><span class="sec-badge bg-teal">📊</span> All Action Tasks</h2>
+      <button type="button" id="btnRefreshDash" class="flt-pill" style="color:var(--teal)">↻ Refresh</button>
     </div>
 
     <div class="search-box">
@@ -249,16 +476,16 @@
 
 <!-- VIEW 3: SINGLE TASK & PER-NOTE THREAD VIEWER -->
 <main class="wrap" id="viewer" hidden>
-  <section class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <div id="vTaskBadge" class="form-badge" style="margin:0" hidden></div>
-      <button type="button" id="btnBackDash" class="flt-pill" style="color:var(--accent)">← Back to All Tasks</button>
+  <section class="panel card-teal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div id="vTaskBadge" class="form-badge" hidden></div>
+      <button type="button" id="btnBackDash" class="flt-pill" style="color:var(--teal)">← Back to All Tasks</button>
     </div>
-    <h2>Task Summary</h2>
+    <h2 class="sec-title" style="margin-bottom:10px"><span class="sec-badge bg-teal">📄</span> Task Summary</h2>
     <p class="hint" id="vMsg">Loading task...</p>
     <img id="vImg" class="vimg" alt="Action follow-up summary" hidden>
     <div id="vTaskVoiceWrap" hidden style="margin-bottom:12px">
-      <label>Task Voice Note</label>
+      <label>Task Voice Message</label>
       <audio id="vTaskAudio" controls class="thread-audio"></audio>
     </div>
     <div id="vTaskPhotosWrap" hidden style="margin-bottom:12px">
@@ -266,12 +493,30 @@
       <div class="c-photo-bar" id="vTaskPhotosBar"></div>
     </div>
     <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0">
-      <a id="vDl" class="vbtn" href="#" hidden>Download image</a>
+      <a id="vDl" class="vbtn" href="#" hidden>Download Summary Image</a>
     </p>
   </section>
 
-  <div id="perNoteThreadsContainer"></div>
+  <div id="perNoteThreadsContainer" style="display:grid;gap:16px"></div>
 </main>
+
+<!-- MICROPHONE PERMISSION SHORTCUT MODAL -->
+<div class="modal-bg" id="micHelpModal" hidden>
+  <div class="modal-card">
+    <h3>🎙️ Enable Microphone Permission</h3>
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">If microphone access is blocked or not working, follow these quick steps to open browser permissions:</p>
+    <ol class="modal-steps">
+      <li>Tap the <b>Lock icon (🔒)</b> or <b>Tune icon (⚙️)</b> next to the website address bar at the top.</li>
+      <li>Select <b>Permissions</b> (or <b>Site settings</b>).</li>
+      <li>Turn ON / set <b>Microphone</b> to <b>Allow</b>.</li>
+      <li>Tap <b>Test &amp; Enable Mic Now</b> below to request access immediately.</li>
+    </ol>
+    <div class="modal-actions">
+      <button type="button" id="btnTestMicNow" style="background:var(--teal);color:#fff">Test &amp; Enable Mic</button>
+      <button type="button" id="btnCloseMicHelp" style="background:var(--field);color:var(--ink);border:1px solid var(--line)">Close</button>
+    </div>
+  </div>
+</div>
 
 <div id="lb" hidden>
   <button id="lbClose" type="button">Close</button>
@@ -287,6 +532,7 @@
   var currentTaskNo='', savedToken='', savedThreadLink='', lastBlob=null;
   var allDashboardTasks=[], dashFilter='ALL';
   var taskPendingPhotos=[];
+  var voiceEnabled = true;
 
   function makeToken(){
     var a=new Uint8Array(10);crypto.getRandomValues(a);
@@ -308,16 +554,57 @@
   }
   function val(id){return $(id).value.trim()||'-'}
   var toastT;
-  function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200)}
+  function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3400)}
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])})}
 
-  // 1. Speech-to-Text Helper
+  // VOICE ANNOUNCEMENTS (Text-to-Speech)
+  function speakPrompt(text){
+    if(!voiceEnabled || !('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-IN';
+      u.rate = 1.0;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  $('btnVoiceToggle').addEventListener('click',function(){
+    voiceEnabled = !voiceEnabled;
+    $('btnVoiceToggle').textContent = voiceEnabled ? '🔊 Voice On' : '🔇 Voice Off';
+    $('btnVoiceToggle').classList.toggle('muted', !voiceEnabled);
+    if(voiceEnabled) speakPrompt('Voice notifications enabled');
+  });
+
+  // MICROPHONE PERMISSION SHORTCUT MODAL
+  function openMicHelp(){ $('micHelpModal').hidden = false; }
+  function closeMicHelp(){ $('micHelpModal').hidden = true; }
+  $('btnOpenMicHelpMain').addEventListener('click', openMicHelp);
+  $('btnCloseMicHelp').addEventListener('click', closeMicHelp);
+  $('micHelpModal').addEventListener('click', function(e){ if(e.target === $('micHelpModal')) closeMicHelp(); });
+  $('btnTestMicNow').addEventListener('click', async function(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast('Microphone API is not supported in this browser.');
+      return;
+    }
+    try{
+      var s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      s.getTracks().forEach(function(t){ t.stop(); });
+      closeMicHelp();
+      toast('Microphone permission is enabled and ready!');
+    }catch(err){
+      toast('Microphone is still blocked. Please allow it from the browser address bar Lock icon.');
+    }
+  });
+
+  // 1. Speech-to-Text Helper (English UI)
   function attachVoiceInput(btn, targetInput, onChangeCb){
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR){
       btn.addEventListener('click',function(){
         targetInput.focus();
-        toast('Keyboard par niche mic (🎤) dabakar bol kar likhein.');
+        toast('Tap the microphone icon on your phone keyboard to dictate text.');
       });
       return;
     }
@@ -325,36 +612,43 @@
     btn.addEventListener('click',function(){
       if(active && rec){ rec.stop(); return; }
       rec = new SR();
-      rec.lang = 'hi-IN';
+      rec.lang = 'en-IN';
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       rec.onstart = function(){
-        active=true; btn.classList.add('listening'); btn.textContent='🔴 Sun raha hoon...';
+        active=true; btn.classList.add('listening'); btn.textContent='🔴 Listening...';
       };
       rec.onresult = function(ev){
         var spoken = ev.results[0][0].transcript;
         var cur = targetInput.value.trim();
         targetInput.value = cur ? (cur + ' ' + spoken) : spoken;
         if(onChangeCb) onChangeCb();
-        toast('Voice added!');
+        toast('Voice text added!');
       };
-      rec.onerror = function(){
-        toast('Voice clear nahi aaya, dobara bolein ya keyboard mic use karein.');
+      rec.onerror = function(ev){
+        if(ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')){
+          toast('Microphone permission blocked. Opening permission help...');
+          openMicHelp();
+        }else{
+          toast('Could not capture voice clearly. Please try again.');
+        }
       };
       rec.onend = function(){
-        active=false; btn.classList.remove('listening'); btn.textContent='🎤 Bol Kar Likhein';
+        active=false; btn.classList.remove('listening'); btn.textContent='🎤 Voice to Text';
       };
       rec.start();
     });
   }
 
-  // 2. WhatsApp Style Voice Note Recorder Component
+  // 2. WhatsApp Style Voice Note Recorder Component (English UI)
   function createVoiceNoteWidget(mountEl, onChangeCb){
     var audioDataUrl = '';
     var mediaRec = null, chunks = [], timerInt = null, secCount = 0;
 
     var bar = document.createElement('div');
-    bar.className = 'vn-bar';
+    bar.className = 'tool-pills';
+    bar.style.marginTop = '4px';
+
     var recBtn = document.createElement('button');
     recBtn.type = 'button';
     recBtn.className = 'vn-rec-btn';
@@ -377,10 +671,7 @@
     mountEl.appendChild(bar);
     mountEl.appendChild(prevBox);
 
-    function stopTimer(){
-      clearInterval(timerInt);
-      secCount = 0;
-    }
+    function stopTimer(){ clearInterval(timerInt); secCount = 0; }
 
     delBtn.addEventListener('click', function(){
       audioDataUrl = '';
@@ -396,7 +687,7 @@
         return;
       }
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-        toast('Is browser mein audio recording supported nahi hai.');
+        toast('Audio recording is not supported in this browser.');
         return;
       }
       try{
@@ -419,7 +710,7 @@
             audioEl.src = audioDataUrl;
             prevBox.hidden = false;
             if(onChangeCb) onChangeCb();
-            toast('Voice note ready! Play karke sun sakte hain.');
+            toast('Voice note recorded! Tap play to listen.');
           };
           reader.readAsDataURL(blob);
         };
@@ -427,15 +718,16 @@
         mediaRec.start();
         recBtn.classList.add('recording');
         secCount = 0;
-        recBtn.textContent = '⏹ Stop (00:00)';
+        recBtn.textContent = '⏹ Stop Recording (00:00)';
         timerInt = setInterval(function(){
           secCount++;
           var m = Math.floor(secCount / 60), s = secCount % 60;
-          recBtn.textContent = '⏹ Stop (' + pad(m) + ':' + pad(s) + ')';
-          if(secCount >= 120) mediaRec.stop(); // Max 2 mins
+          recBtn.textContent = '⏹ Stop Recording (' + pad(m) + ':' + pad(s) + ')';
+          if(secCount >= 120) mediaRec.stop();
         }, 1000);
       }catch(err){
-        toast('Microphone permission allow karein.');
+        toast('Please allow microphone permission to record voice notes.');
+        openMicHelp();
       }
     });
 
@@ -457,6 +749,7 @@
   $('startDate').value=todayISO();
   function updateLiveClocks(){
     if($('liveDateTime') && !currentTaskNo) $('liveDateTime').value = fmtNowSeconds();
+    if($('hdrClockPill')) $('hdrClockPill').textContent = fmtNow();
     document.querySelectorAll('.live-clock-pill').forEach(function(el){ el.textContent = fmtNow(); });
   }
   updateLiveClocks();
@@ -475,6 +768,7 @@
   $('tabNew').addEventListener('click',function(){
     history.replaceState(null,'',location.pathname);
     showScreen('new');
+    speakPrompt('Welcome for new task');
   });
   $('tabDash').addEventListener('click',function(){
     history.replaceState(null,'',location.pathname);
@@ -510,14 +804,14 @@
     });
 
     if(!filtered.length){
-      box.innerHTML='<p class="hint">No tasks in "'+esc(dashFilter)+'" filter.</p>';
+      box.innerHTML='<p class="hint">No tasks found in "'+esc(dashFilter)+'" filter.</p>';
       return;
     }
 
     box.innerHTML='';
     filtered.forEach(function(t){
       var card=document.createElement('div');
-      card.className='task-card';
+      card.className='task-card card-st-'+esc(t.overallStatus);
       var notesHtml = (t.notes||[]).map(function(n, idx){
         return '<div><b>Note '+(idx+1)+':</b> '+esc(n)+'</div>';
       }).join('');
@@ -567,7 +861,7 @@
     });
   });
 
-  // DEFAULT ONLY NOTE 1
+  // DEFAULT ONLY NOTE 1 + VOICE PROMPT ON "+ ADD ANOTHER NOTE"
   var notesData = [''];
   function onEdit(){
     if(currentTaskNo){
@@ -603,7 +897,12 @@
       f.appendChild(lbl);f.appendChild(row);wrap.appendChild(f);
     });
   }
-  $('btnAddNote').addEventListener('click',function(){notesData.push('');renderNotesInputs();onEdit()});
+  $('btnAddNote').addEventListener('click',function(){
+    notesData.push('');
+    renderNotesInputs();
+    onEdit();
+    speakPrompt('Welcome for new note');
+  });
   renderNotesInputs();
   ['startDate','responsible','desc'].forEach(function(id){$(id).addEventListener('input',onEdit)});
 
@@ -649,7 +948,7 @@
   $('lb').addEventListener('click',function(e){if(e.target!==$('lbImg'))closeLb()});
   $('lbClose').addEventListener('click',closeLb);
 
-  var FD='"Barlow Condensed","Arial Narrow",Arial,sans-serif',FB='"Barlow",Arial,Helvetica,sans-serif';
+  var FD='"Barlow Condensed","Arial Narrow",Arial,sans-serif',FB='"Plus Jakarta Sans",Arial,Helvetica,sans-serif';
   function wrapText(ctx,text,maxW){
     var out=[];
     String(text).split('\n').forEach(function(p){
@@ -685,7 +984,7 @@
     var H=headH+24+metaH+24+descH+(link?124:70);
     var cv=document.createElement('canvas');cv.width=W;cv.height=H;
     var x=cv.getContext('2d');
-    x.fillStyle='#edf3f5';x.fillRect(0,0,W,H);
+    x.fillStyle='#eef4f6';x.fillRect(0,0,W,H);
     x.fillStyle='#0f4c5c';x.fillRect(0,0,W,headH);
     x.fillStyle='#e36414';x.fillRect(0,headH-8,W,8);
     x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
@@ -696,18 +995,18 @@
     x.fillStyle='#fff';rr(x,M,y,W-2*M,metaH,12);x.fill();
     meta.forEach(function(m,i){
       var yy=y+36+i*56;
-      x.fillStyle='#4b6770';x.font='600 22px '+FB;x.fillText(m[0].toUpperCase(),M+24,yy);
-      x.fillStyle=(i===0?'#0f4c5c':'#10252b');x.font='700 28px '+FB;
+      x.fillStyle='#516d77';x.font='600 22px '+FB;x.fillText(m[0].toUpperCase(),M+24,yy);
+      x.fillStyle=(i===0?'#0f4c5c':'#0f242b');x.font='700 28px '+FB;
       var v=m[1],maxV=W-2*M-370;
       if(x.measureText(v).width>maxV){while(v.length>1&&x.measureText(v+'…').width>maxV)v=v.slice(0,-1);v+='…'}
       x.fillText(v,M+350,yy);
-      if(i<meta.length-1){x.fillStyle='#d9e6eb';x.fillRect(M+24,yy+26,W-2*M-48,2)}
+      if(i<meta.length-1){x.fillStyle='#d5e4e8';x.fillRect(M+24,yy+26,W-2*M-48,2)}
     });
     y+=metaH+24;
     x.fillStyle='#fff';rr(x,M,y,W-2*M,descH-10,12);x.fill();
     x.fillStyle='#0f4c5c';x.font='600 26px '+FD;
     x.fillText('DESCRIPTION',M+24,y+36);
-    x.fillStyle='#10252b';x.font='400 30px '+FB;
+    x.fillStyle='#0f242b';x.font='400 30px '+FB;
     lines.forEach(function(l,k){x.fillText(l,M+24,y+90+k*LH)});
     x.fillStyle='#5c7680';x.font='400 20px '+FB;x.textAlign='center';
     if(link){
@@ -723,7 +1022,7 @@
   $('btnSave').addEventListener('click',async function(){
     var b=$('btnSave'),lbl=$('saveLbl');
     b.disabled=true;lbl.textContent='Generating Task No. & Saving...';
-    function done(){lbl.textContent='Save Task to App';b.disabled=false}
+    function done(){lbl.textContent='✅ Save Task to App';b.disabled=false}
     try{
       var token=makeToken(),link=viewerLink(token);
       var exactEntryTime=fmtNow();
@@ -765,7 +1064,9 @@
       }).catch(function(){});
 
       $('next').hidden=false;
-      done();toast('Saved! Task No: '+currentTaskNo);
+      done();
+      toast('Task completed! Saved as ' + currentTaskNo);
+      speakPrompt('Task completed');
     }catch(e){
       done();toast('Could not save: '+((e&&e.message)||'Check internet'));
     }
@@ -872,7 +1173,7 @@
       var curStatus='In-Progress', pendingImgs=[];
 
       var fUser=document.createElement('div');fUser.className='field';
-      fUser.innerHTML='<label>Your Name / Dept</label><input type="text" class="n-user" placeholder="e.g. Nitin / Production">';
+      fUser.innerHTML='<label>Your Name / Department</label><input type="text" class="n-user" placeholder="e.g. Nitin / Production">';
       sec.appendChild(fUser);
 
       var fSt=document.createElement('div');fSt.className='field';
@@ -898,16 +1199,20 @@
       var fRem=document.createElement('div');fRem.className='field';
       var remLblRow=document.createElement('div');remLblRow.className='lbl-row';
       var remLbl=document.createElement('label');remLbl.textContent='Remarks / Action Update (Optional)';
-      var remMic=document.createElement('button');remMic.type='button';remMic.className='mic-btn';remMic.textContent='🎤 Bol Kar Likhein';
-      remLblRow.appendChild(remLbl);remLblRow.appendChild(remMic);
+      var remTools=document.createElement('div');remTools.className='tool-pills';
+      var remMic=document.createElement('button');remMic.type='button';remMic.className='mic-btn';remMic.textContent='🎤 Voice to Text';
+      var remPerm=document.createElement('button');remPerm.type='button';remPerm.className='perm-shortcut-btn';remPerm.textContent='⚙️ Mic Help';
+      remPerm.addEventListener('click', openMicHelp);
+      remTools.appendChild(remMic);remTools.appendChild(remPerm);
+      remLblRow.appendChild(remLbl);remLblRow.appendChild(remTools);
       var remTa=document.createElement('textarea');remTa.className='n-rem';remTa.style.height='78px';
-      remTa.placeholder='Type karein ya Bol Kar Likhein dabakar bolein...';
+      remTa.placeholder='Type action update or tap Voice to Text...';
       fRem.appendChild(remLblRow);fRem.appendChild(remTa);
       sec.appendChild(fRem);
       attachVoiceInput(remMic, remTa, null);
 
-      var fVn=document.createElement('div');fVn.className='field';
-      fVn.innerHTML='<label>Voice Note (Optional)</label>';
+      var fVn=document.createElement('div');fVn.className='field media-zone';
+      fVn.innerHTML='<label>Voice Message (Audio Note - Optional)</label>';
       var vnMount=document.createElement('div');
       fVn.appendChild(vnMount);
       sec.appendChild(fVn);
@@ -915,7 +1220,7 @@
 
       var fPh=document.createElement('div');fPh.className='field';
       var phInp=document.createElement('input');phInp.type='file';phInp.accept='image/*';phInp.multiple=true;phInp.hidden=true;
-      var phBtn=document.createElement('button');phBtn.type='button';phBtn.className='add-photo-btn';phBtn.textContent='+ Add Photo(s)';
+      var phBtn=document.createElement('button');phBtn.type='button';phBtn.className='add-photo-btn';phBtn.textContent='📷 Add Photo(s)';
       var phPrev=document.createElement('div');phPrev.className='c-photo-bar';
       fPh.innerHTML='<label>Attach Photos (Optional)</label>';
       var phBtnWrap=document.createElement('div');phBtnWrap.appendChild(phInp);phBtnWrap.appendChild(phBtn);
@@ -923,7 +1228,7 @@
 
       var saveWrap=document.createElement('div');saveWrap.style.marginTop='12px';
       var btnSaveUpd=document.createElement('button');btnSaveUpd.type='button';btnSaveUpd.className='btn save';
-      btnSaveUpd.innerHTML='<span>Save Update ('+esc(noteLabel)+')</span>';
+      btnSaveUpd.innerHTML='<span>✅ Save Update ('+esc(noteLabel)+')</span>';
       saveWrap.appendChild(btnSaveUpd);sec.appendChild(saveWrap);
 
       fSt.querySelectorAll('.st-opt').forEach(function(optBtn){
@@ -977,7 +1282,7 @@
         var tReq=timeInp.value.trim();
         var vNoteData=noteVoiceCtrl.getDataUrl();
 
-        if(!uName){toast('Please enter Your Name / Dept');return}
+        if(!uName){toast('Please enter Your Name / Department');return}
         if(!dVal){toast('Please select a date');return}
         if(curStatus==='Pending' && !tReq){toast('Please enter Estimated Time Required');return}
 
@@ -1026,12 +1331,13 @@
           remTa.value='';
           timeInp.value='';pendingImgs=[];renderPreviews();
           noteVoiceCtrl.clear();
-          toast('Saved '+noteLabel+' ('+out.threadNo+')!');
+          toast('Update saved for '+noteLabel+' ('+out.threadNo+')!');
+          speakPrompt('Task completed');
         }catch(err){
           toast('Error: '+((err&&err.message)||'Could not save'));
         }finally{
           btnSaveUpd.disabled=false;
-          btnSaveUpd.querySelector('span').textContent='Save Update ('+noteLabel+')';
+          btnSaveUpd.querySelector('span').textContent='✅ Save Update ('+esc(noteLabel)+')';
         }
       });
 
