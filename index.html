@@ -292,4 +292,993 @@
 
   .st-badge{padding:4px 11px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase}
   .st-Completed{background:#dcfce7;color:#15803d}
-  .st-In-Progress{background:#fef3c7;color
+  .st-In-Progress{background:#fef3c7;color:#b45309}
+  .st-Pending{background:#fee2e2;color:#b91c1c}
+
+  .form-badge{display:inline-block;background:#0f4c5c;color:#fff;padding:5px 13px;border-radius:99px;font-weight:800;font-size:13.5px}
+  .thread-no-badge{background:#3730a3;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+  .tree-card{background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:10px}
+  .tree-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .tree-user{font-weight:800;color:var(--ink);font-size:14px}
+  .tree-detail-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+  .tree-text{margin:4px 0 8px;font-size:14.5px;white-space:pre-wrap}
+
+  .c-photo-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .c-thumb{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line);cursor:pointer}
+  .c-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .c-thumb .rm-p{position:absolute;top:2px;right:2px;background:rgba(185,28,28,.92);color:#fff;border:0;border-radius:99px;width:20px;height:20px;font-size:12px;font-weight:800;cursor:pointer;line-height:1}
+  .vimg{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:12px}
+  .hint{margin:8px 0 0;font-size:13px;color:var(--muted)}
+
+  .modal-bg{
+    position:fixed;inset:0;z-index:70;
+    background:rgba(9,24,30,.78);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;
+  }
+  .modal-card{
+    background:#fff;
+    border-top:5px solid #e36414;
+    border-radius:18px;
+    max-width:440px;width:100%;
+    padding:20px;
+    box-shadow:0 16px 40px rgba(0,0,0,.28);
+  }
+  .modal-card h3{margin:0 0 8px;font-size:18px;color:#0f4c5c}
+  .modal-steps{margin:12px 0;padding-left:18px;font-size:14px;color:var(--ink);display:grid;gap:8px}
+  .modal-actions{display:flex;gap:8px;margin-top:16px}
+  .modal-actions button{flex:1;padding:11px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;border:0}
+
+  #lb{position:fixed;inset:0;z-index:60;background:var(--scrim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 12px}
+  #lb img{max-width:100%;max-height:100%;object-fit:contain}
+  #lbClose{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;background:#ffffff26;color:#fff;cursor:pointer}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;max-width:calc(100% - 32px);background:#0f4c5c;color:#fff;border:2px solid #e36414;padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand-box">
+      <div class="brand-icon">📋</div>
+      <div>
+        <h1>ACTION &amp; FOLLOW-UP TRACKER</h1>
+        <p>Smart Task Management &amp; Live Follow-up Tracking</p>
+      </div>
+    </div>
+    <button type="button" class="hdr-pill" id="btnVoiceToggle">🔊 Voice On</button>
+  </div>
+</header>
+
+<nav class="app-nav">
+  <div class="wrap">
+    <button type="button" class="nav-tab active" id="tabNew">✨ + New Task</button>
+    <button type="button" class="nav-tab" id="tabDash">📊 All Tasks</button>
+  </div>
+</nav>
+
+<!-- VIEW 1: NEW TASK FORM -->
+<main class="wrap" id="formMain">
+  <section class="panel card-teal">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-badge bg-teal">📌</span> Task Details</h2>
+      <span class="live-clock-pill" id="hdrClockPill">Live</span>
+    </div>
+
+    <div class="pair">
+      <div class="field">
+        <label for="taskNo">Task No.</label>
+        <input type="text" id="taskNo" value="Auto-generated on Save" readonly>
+      </div>
+      <div class="field">
+        <label for="liveDateTime">Entry Date &amp; Time</label>
+        <input type="text" id="liveDateTime" readonly>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="responsible">Responsible Person</label>
+        <input type="text" id="responsible" placeholder="Enter Name or Department">
+      </div>
+      <div class="field">
+        <label for="startDate">Follow-up Start Date</label>
+        <input type="date" id="startDate">
+      </div>
+    </div>
+
+    <div id="notesList" style="margin-top:14px"></div>
+    <button type="button" class="add-note-btn" id="btnAddNote">+ Add Another Note</button>
+  </section>
+
+  <section class="panel card-orange">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-badge bg-orange">📝</span> Description &amp; Photos</h2>
+      <button type="button" class="perm-shortcut-btn" id="btnOpenMicHelpMain">⚙️ Mic Permission</button>
+    </div>
+
+    <div class="field">
+      <div class="lbl-row">
+        <label for="desc">Action Points &amp; Details</label>
+        <button type="button" class="mic-btn" id="micDesc">🎤 Voice to Text</button>
+      </div>
+      <textarea id="desc" placeholder="Type details here or tap 'Voice to Text' to speak..."></textarea>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label>Attach Photo(s) (Optional)</label>
+      <div>
+        <input type="file" id="taskPhotoInp" accept="image/*" multiple hidden>
+        <button type="button" class="add-photo-btn" id="btnAddTaskPhoto">📷 Upload Photo(s)</button>
+      </div>
+      <div class="c-photo-bar" id="taskPhotoPrev"></div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn save" id="btnSave" type="button">
+      <span id="saveLbl">✅ Save Task to App</span>
+    </button>
+
+    <div class="next" id="next" hidden>
+      <p><b>Task Completed &amp; Saved! Task No: <span id="savedTaskNo"></span></b></p>
+      <div style="display:grid;gap:8px">
+        <button type="button" id="btnOpenSavedThread" class="vbtn" style="text-align:center;padding:12px">Open Task &amp; Update Note Status</button>
+        <button type="button" id="btnShareImg" class="actbtn">Optional: Share on WhatsApp</button>
+      </div>
+    </div>
+
+    <button class="btn reset" id="btnReset" type="button">Clear Form</button>
+  </div>
+</main>
+
+<!-- VIEW 2: ALL TASKS DASHBOARD -->
+<main class="wrap" id="dashView" hidden>
+  <section class="panel card-indigo">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 class="sec-title"><span class="sec-badge bg-indigo">📊</span> All Action Tasks</h2>
+      <button type="button" id="btnRefreshDash" class="util-pill">↻ Refresh</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="dashSearch" placeholder="Search by Task No, Person, or Note...">
+    </div>
+
+    <div class="filter-bar" id="dashFilters">
+      <button type="button" class="flt-pill active" data-flt="ALL" id="fltAll">All</button>
+      <button type="button" class="flt-pill" data-flt="Pending" id="fltPending">Pending</button>
+      <button type="button" class="flt-pill" data-flt="In-Progress" id="fltInProgress">In-Progress</button>
+      <button type="button" class="flt-pill" data-flt="Completed" id="fltCompleted">Completed</button>
+    </div>
+
+    <div id="dashList" style="display:grid;gap:12px">
+      <p class="hint">Loading tasks...</p>
+    </div>
+  </section>
+</main>
+
+<!-- VIEW 3: SINGLE TASK & PER-NOTE THREAD VIEWER -->
+<main class="wrap" id="viewer" hidden>
+  <section class="panel card-teal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div id="vTaskBadge" class="form-badge" hidden></div>
+      <button type="button" id="btnBackDash" class="util-pill">← Back to All Tasks</button>
+    </div>
+    <h2 class="sec-title" style="margin-bottom:10px"><span class="sec-badge bg-teal">📄</span> Task Summary</h2>
+    <p class="hint" id="vMsg">Loading task...</p>
+    <img id="vImg" class="vimg" alt="Action follow-up summary" hidden>
+    <div id="vTaskPhotosWrap" hidden style="margin-bottom:12px">
+      <label>Task Attached Photos</label>
+      <div class="c-photo-bar" id="vTaskPhotosBar"></div>
+    </div>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0">
+      <a id="vDl" class="vbtn" href="#" hidden>Download Summary Image</a>
+    </p>
+  </section>
+
+  <div id="perNoteThreadsContainer" style="display:grid;gap:16px"></div>
+</main>
+
+<!-- MICROPHONE PERMISSION SHORTCUT MODAL -->
+<div class="modal-bg" id="micHelpModal" hidden>
+  <div class="modal-card">
+    <h3>🎤 Enable Microphone Permission</h3>
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">If microphone access is blocked, follow these quick steps:</p>
+    <ol class="modal-steps">
+      <li>Tap the <b>Lock icon (🔒)</b> or <b>Tune icon (⚙️)</b> next to the website address bar at the top.</li>
+      <li>Select <b>Permissions</b> (or <b>Site settings</b>).</li>
+      <li>Set <b>Microphone</b> to <b>Allow</b>.</li>
+      <li>Tap <b>Test &amp; Enable Mic</b> below to verify access.</li>
+    </ol>
+    <div class="modal-actions">
+      <button type="button" id="btnTestMicNow" style="background:#0f4c5c;color:#fff">Test &amp; Enable Mic</button>
+      <button type="button" id="btnCloseMicHelp" style="background:var(--field);color:var(--ink);border:1px solid var(--line)">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="lb" hidden>
+  <button id="lbClose" type="button">Close</button>
+  <img id="lbImg" alt="Full size view">
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  var API_URL = 'https://script.google.com/macros/s/AKfycbwzpvXmWL3bsyhyzlm2cuI0xOoyikoy6U5A0BeS3IOoZNaBWO7Lrc5UdBKhbR4fgvqE/exec';
+
+  var $=function(id){return document.getElementById(id)};
+  var currentTaskNo='', savedToken='', savedThreadLink='', lastBlob=null;
+  var allDashboardTasks=[], dashFilter='ALL';
+  var taskPendingPhotos=[];
+  var voiceEnabled = true;
+
+  function makeToken(){
+    var a=new Uint8Array(10);crypto.getRandomValues(a);
+    var c='abcdefghijkmnpqrstuvwxyz23456789',t='';
+    for(var i=0;i<a.length;i++)t+=c[a[i]%c.length];
+    return t;
+  }
+  function viewerLink(t){return location.origin+location.pathname+'?r='+t}
+  function pad(n){return n<10?'0'+n:''+n}
+  function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function fmtDate(v){if(!v)return '-';var p=String(v).split('-');return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:v}
+  function fmtNowSeconds(){
+    var d=new Date(),h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
+    return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'  '+pad(h)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+ap;
+  }
+  function fmtNow(){
+    var d=new Date(),h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
+    return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'  '+pad(h)+':'+pad(d.getMinutes())+' '+ap;
+  }
+  function val(id){return $(id).value.trim()||'-'}
+  var toastT;
+  function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3400)}
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])})}
+
+  // VOICE ANNOUNCEMENTS + CHIME
+  var cachedVoices = [];
+  if('speechSynthesis' in window){
+    cachedVoices = window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = function(){
+      cachedVoices = window.speechSynthesis.getVoices();
+    };
+  }
+
+  function playChime(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = new AC();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.23);
+    }catch(e){}
+  }
+
+  function speakPrompt(text){
+    if(!voiceEnabled) return;
+    playChime();
+    if(!('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+      var u = new SpeechSynthesisUtterance(text);
+      var voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      var enVoice = voices.find(function(v){ return /en-IN|en-US|en-GB/i.test(v.lang); }) || voices[0];
+      if(enVoice) u.voice = enVoice;
+      u.rate = 0.98;
+      u.pitch = 1.05;
+      u.volume = 1.0;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  $('btnVoiceToggle').addEventListener('click',function(){
+    voiceEnabled = !voiceEnabled;
+    $('btnVoiceToggle').textContent = voiceEnabled ? '🔊 Voice On' : '🔇 Voice Off';
+    $('btnVoiceToggle').classList.toggle('muted', !voiceEnabled);
+    if(voiceEnabled) speakPrompt('Voice notifications enabled');
+  });
+
+  // MICROPHONE PERMISSION SHORTCUT MODAL
+  function openMicHelp(){ $('micHelpModal').hidden = false; }
+  function closeMicHelp(){ $('micHelpModal').hidden = true; }
+  $('btnOpenMicHelpMain').addEventListener('click', openMicHelp);
+  $('btnCloseMicHelp').addEventListener('click', closeMicHelp);
+  $('micHelpModal').addEventListener('click', function(e){ if(e.target === $('micHelpModal')) closeMicHelp(); });
+  $('btnTestMicNow').addEventListener('click', async function(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast('Microphone API is not supported in this browser.');
+      return;
+    }
+    try{
+      var s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      s.getTracks().forEach(function(t){ t.stop(); });
+      closeMicHelp();
+      toast('Microphone permission is enabled and ready!');
+    }catch(err){
+      toast('Microphone is still blocked. Allow it from the address bar Lock icon.');
+    }
+  });
+
+  // Speech-to-Text Helper
+  function attachVoiceInput(btn, targetInput, onChangeCb){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      btn.addEventListener('click',function(){
+        targetInput.focus();
+        toast('Tap the microphone icon on your phone keyboard to dictate text.');
+      });
+      return;
+    }
+    var rec=null, active=false;
+    btn.addEventListener('click',function(){
+      if(active && rec){ rec.stop(); return; }
+      rec = new SR();
+      rec.lang = 'en-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = function(){
+        active=true; btn.classList.add('listening'); btn.textContent='🔴 Listening...';
+      };
+      rec.onresult = function(ev){
+        var spoken = ev.results[0][0].transcript;
+        var cur = targetInput.value.trim();
+        targetInput.value = cur ? (cur + ' ' + spoken) : spoken;
+        if(onChangeCb) onChangeCb();
+        toast('Voice text added!');
+      };
+      rec.onerror = function(ev){
+        if(ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')){
+          toast('Microphone permission blocked.');
+          openMicHelp();
+        }else{
+          toast('Could not capture voice clearly. Please try again.');
+        }
+      };
+      rec.onend = function(){
+        active=false; btn.classList.remove('listening'); btn.textContent='🎤 Voice to Text';
+      };
+      rec.start();
+    });
+  }
+
+  attachVoiceInput($('micDesc'), $('desc'), onEdit);
+
+  $('startDate').value=todayISO();
+  function updateLiveClocks(){
+    if($('liveDateTime') && !currentTaskNo) $('liveDateTime').value = fmtNowSeconds();
+    if($('hdrClockPill')) $('hdrClockPill').textContent = fmtNow();
+    document.querySelectorAll('.live-clock-pill').forEach(function(el){ el.textContent = fmtNow(); });
+  }
+  updateLiveClocks();
+  setInterval(updateLiveClocks, 1000);
+
+  function showScreen(name){
+    $('formMain').hidden = (name !== 'new');
+    $('dashView').hidden = (name !== 'dash');
+    $('viewer').hidden   = (name !== 'view');
+    $('tabNew').classList.toggle('active', name === 'new');
+    $('tabDash').classList.toggle('active', name === 'dash' || name === 'view');
+    window.scrollTo(0,0);
+  }
+
+  $('tabNew').addEventListener('click',function(){
+    history.replaceState(null,'',location.pathname);
+    showScreen('new');
+    speakPrompt('Welcome for new task');
+  });
+  $('tabDash').addEventListener('click',function(){
+    history.replaceState(null,'',location.pathname);
+    showScreen('dash');
+    loadDashboard();
+  });
+  $('btnBackDash').addEventListener('click',function(){
+    history.replaceState(null,'',location.pathname);
+    showScreen('dash');
+    loadDashboard();
+  });
+
+  function updateFilterCounts(){
+    var cAll = allDashboardTasks.length;
+    var cPen = allDashboardTasks.filter(function(t){return t.overallStatus==='Pending'}).length;
+    var cInp = allDashboardTasks.filter(function(t){return t.overallStatus==='In-Progress'}).length;
+    var cCom = allDashboardTasks.filter(function(t){return t.overallStatus==='Completed'}).length;
+    $('fltAll').textContent = 'All ('+cAll+')';
+    $('fltPending').textContent = 'Pending ('+cPen+')';
+    $('fltInProgress').textContent = 'In-Progress ('+cInp+')';
+    $('fltCompleted').textContent = 'Completed ('+cCom+')';
+  }
+
+  function renderDashboardList(){
+    updateFilterCounts();
+    var box=$('dashList');
+    var q=($('dashSearch').value||'').toLowerCase().trim();
+    var filtered = allDashboardTasks.filter(function(t){
+      if(dashFilter !== 'ALL' && t.overallStatus !== dashFilter) return false;
+      if(!q) return true;
+      var hay = (t.taskNo+' '+t.responsible+' '+t.description+' '+(t.notes||[]).join(' ')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    if(!filtered.length){
+      box.innerHTML='<p class="hint">No tasks found in "'+esc(dashFilter)+'" filter.</p>';
+      return;
+    }
+
+    box.innerHTML='';
+    filtered.forEach(function(t){
+      var card=document.createElement('div');
+      card.className='task-card card-st-'+esc(t.overallStatus);
+      var notesHtml = (t.notes||[]).map(function(n, idx){
+        return '<div><b>Note '+(idx+1)+':</b> '+esc(n)+'</div>';
+      }).join('');
+
+      card.innerHTML=
+        '<div class="task-card-top">'+
+          '<span class="task-no-tag">'+esc(t.taskNo)+'</span>'+
+          '<span class="st-badge st-'+esc(t.overallStatus)+'">'+esc(t.overallStatus)+'</span>'+
+        '</div>'+
+        '<div class="task-meta-line"><b>Person:</b> '+esc(t.responsible)+' &nbsp;•&nbsp; <b>Start:</b> '+esc(t.startDate)+'</div>'+
+        '<div class="task-notes-preview">'+notesHtml+'</div>'+
+        '<div class="task-card-foot">'+
+          '<span>'+(t.updatesCount>0 ? (t.updatesCount+' update(s) • Last by '+esc(t.lastUpdate.userName)) : 'No status updates yet')+'</span>'+
+          '<span>Open &amp; Update →</span>'+
+        '</div>';
+
+      card.addEventListener('click',function(){
+        history.replaceState(null,'',location.pathname+'?r='+encodeURIComponent(t.token));
+        openTaskViewer(t.token);
+      });
+      box.appendChild(card);
+    });
+  }
+
+  function loadDashboard(){
+    $('dashList').innerHTML='<p class="hint">Loading tasks...</p>';
+    fetch(API_URL+'?action=list')
+      .then(function(r){return r.json()})
+      .then(function(o){
+        if(!o.ok)throw new Error(o.error||'Failed to load');
+        allDashboardTasks=o.tasks||[];
+        renderDashboardList();
+      })
+      .catch(function(e){
+        $('dashList').innerHTML='<p class="hint">Could not load tasks: '+esc((e&&e.message)||'Check internet')+'</p>';
+      });
+  }
+
+  $('btnRefreshDash').addEventListener('click',loadDashboard);
+  $('dashSearch').addEventListener('input',renderDashboardList);
+  $('dashFilters').querySelectorAll('.flt-pill').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      $('dashFilters').querySelectorAll('.flt-pill').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      dashFilter=btn.getAttribute('data-flt');
+      renderDashboardList();
+    });
+  });
+
+  var notesData = [''];
+  function onEdit(){
+    if(currentTaskNo){
+      savedThreadLink='';currentTaskNo='';savedToken='';
+      $('taskNo').value='Auto-generated on Save';
+      $('next').hidden=true;
+      updateLiveClocks();
+    }
+  }
+  function renderNotesInputs(){
+    var wrap=$('notesList');
+    wrap.innerHTML='';
+    notesData.forEach(function(txt, idx){
+      var f=document.createElement('div');
+      f.className='field';
+      if(idx>0) f.style.marginTop='12px';
+      var lbl=document.createElement('label');
+      lbl.textContent='Note '+(idx+1);
+      var row=document.createElement('div');
+      row.className='note-row';
+      var inp=document.createElement('input');
+      inp.type='text';
+      inp.placeholder='Enter Note '+(idx+1);
+      inp.value=txt;
+      inp.addEventListener('input',function(){notesData[idx]=inp.value;onEdit()});
+      row.appendChild(inp);
+      if(notesData.length>1){
+        var rm=document.createElement('button');
+        rm.type='button';rm.className='rm-note-btn';rm.textContent='×';
+        rm.addEventListener('click',function(){notesData.splice(idx,1);renderNotesInputs();onEdit()});
+        row.appendChild(rm);
+      }
+      f.appendChild(lbl);f.appendChild(row);wrap.appendChild(f);
+    });
+  }
+  $('btnAddNote').addEventListener('click',function(){
+    notesData.push('');
+    renderNotesInputs();
+    onEdit();
+    speakPrompt('Welcome for new note');
+  });
+  renderNotesInputs();
+  ['startDate','responsible','desc'].forEach(function(id){$(id).addEventListener('input',onEdit)});
+
+  function renderTaskPhotoPreviews(){
+    var prev=$('taskPhotoPrev');
+    prev.innerHTML='';
+    taskPendingPhotos.forEach(function(u, k){
+      var box=document.createElement('div');box.className='c-thumb';
+      var im=document.createElement('img');im.src=u;im.addEventListener('click',function(){openLb(u)});
+      var rm=document.createElement('button');rm.type='button';rm.className='rm-p';rm.textContent='×';
+      rm.addEventListener('click',function(e){e.stopPropagation();taskPendingPhotos.splice(k,1);renderTaskPhotoPreviews();onEdit()});
+      box.appendChild(im);box.appendChild(rm);prev.appendChild(box);
+    });
+  }
+  $('btnAddTaskPhoto').addEventListener('click',function(){$('taskPhotoInp').click()});
+  $('taskPhotoInp').addEventListener('change',function(){
+    onEdit();
+    Array.from($('taskPhotoInp').files||[]).forEach(function(file){
+      var r=new FileReader();
+      r.onload=function(){
+        var img=new Image();
+        img.onload=function(){
+          var max=1200,s=Math.min(1,max/Math.max(img.width,img.height));
+          var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          taskPendingPhotos.push(c.toDataURL('image/jpeg',0.82));
+          renderTaskPhotoPreviews();
+        };
+        img.src=r.result;
+      };
+      r.readAsDataURL(file);
+    });
+    $('taskPhotoInp').value='';
+  });
+
+  function getFilledNotes(){
+    return notesData.map(function(n, idx){return (n||'').trim() || ('Note '+(idx+1))});
+  }
+
+  function openLb(u){$('lbImg').src=u;$('lb').hidden=false}
+  function closeLb(){$('lb').hidden=true;$('lbImg').removeAttribute('src')}
+  $('lb').addEventListener('click',function(e){if(e.target!==$('lbImg'))closeLb()});
+  $('lbClose').addEventListener('click',closeLb);
+
+  var FD='"Barlow Condensed","Arial Narrow",Arial,sans-serif',FB='"Plus Jakarta Sans",Arial,Helvetica,sans-serif';
+  function wrapText(ctx,text,maxW){
+    var out=[];
+    String(text).split('\n').forEach(function(p){
+      if(!p.trim()){out.push('');return}
+      var line='';
+      p.split(/\s+/).forEach(function(w){
+        var t=line?line+' '+w:w;
+        if(ctx.measureText(t).width<=maxW){line=t;return}
+        if(line)out.push(line);
+        while(ctx.measureText(w).width>maxW){var k=w.length;while(k>1&&ctx.measureText(w.slice(0,k)).width>maxW)k--;out.push(w.slice(0,k));w=w.slice(k)}
+        line=w;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  async function buildCanvas(link, taskNoText, entryTimeText){
+    var W=1080,M=40;
+    var nList=getFilledNotes();
+    var meta=[
+      ['Task No.', taskNoText || 'Pending'],
+      ['Entry Date & Time', entryTimeText || fmtNow()],
+      ['Responsible Person', val('responsible')],
+      ['Follow-up Start Date', fmtDate($('startDate').value)]
+    ];
+    nList.forEach(function(n, idx){meta.push(['Note '+(idx+1), n])});
+
+    var tmp=document.createElement('canvas').getContext('2d');
+    tmp.font='400 30px '+FB;
+    var lines=wrapText(tmp,val('desc'),W-2*M-48),LH=42;
+    var headH=128,metaH=meta.length*56+16,descH=Math.max(160, lines.length*LH+115);
+    var H=headH+24+metaH+24+descH+(link?124:70);
+    var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    var x=cv.getContext('2d');
+    x.fillStyle='#eaf2f5';x.fillRect(0,0,W,H);
+    x.fillStyle='#0f4c5c';x.fillRect(0,0,W,headH);
+    x.fillStyle='#e36414';x.fillRect(0,headH-8,W,8);
+    x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+    x.font='700 50px '+FD;
+    x.fillText('ACTION & FOLLOW-UP TRACKER',W/2,headH/2-4);
+    x.textAlign='left';
+    var y=headH+24;
+    x.fillStyle='#fff';rr(x,M,y,W-2*M,metaH,12);x.fill();
+    meta.forEach(function(m,i){
+      var yy=y+36+i*56;
+      x.fillStyle='#4c6873';x.font='600 22px '+FB;x.fillText(m[0].toUpperCase(),M+24,yy);
+      x.fillStyle=(i===0?'#0f4c5c':'#0f242b');x.font='700 28px '+FB;
+      var v=m[1],maxV=W-2*M-370;
+      if(x.measureText(v).width>maxV){while(v.length>1&&x.measureText(v+'…').width>maxV)v=v.slice(0,-1);v+='…'}
+      x.fillText(v,M+350,yy);
+      if(i<meta.length-1){x.fillStyle='#cfe0e6';x.fillRect(M+24,yy+26,W-2*M-48,2)}
+    });
+    y+=metaH+24;
+    x.fillStyle='#fff';rr(x,M,y,W-2*M,descH-10,12);x.fill();
+    x.fillStyle='#0f4c5c';x.font='600 26px '+FD;
+    x.fillText('DESCRIPTION',M+24,y+36);
+    x.fillStyle='#0f242b';x.font='400 30px '+FB;
+    lines.forEach(function(l,k){x.fillText(l,M+24,y+90+k*LH)});
+    x.fillStyle='#5c7680';x.font='400 20px '+FB;x.textAlign='center';
+    if(link){
+      x.fillText('Open or update status in app:',W/2,H-100);
+      x.fillStyle='#0f4c5c';x.font='700 23px '+FB;
+      x.fillText(link,W/2,H-68);
+      x.fillStyle='#5c7680';x.font='400 20px '+FB;
+    }
+    x.fillText('Generated '+(entryTimeText||fmtNow()),W/2,H-30);
+    return cv;
+  }
+
+  $('btnSave').addEventListener('click',async function(){
+    var b=$('btnSave'),lbl=$('saveLbl');
+    b.disabled=true;lbl.textContent='Generating Task No. & Saving...';
+    function done(){lbl.textContent='✅ Save Task to App';b.disabled=false}
+    try{
+      var token=makeToken(),link=viewerLink(token);
+      var exactEntryTime=fmtNow();
+      $('liveDateTime').value=exactEntryTime;
+
+      var cvInit=await buildCanvas(link, 'Assigned in Sheet', exactEntryTime);
+      var imgBase64=cvInit.toDataURL('image/jpeg',0.88).split(',')[1];
+      var extraB64s=taskPendingPhotos.map(function(dUrl){return dUrl.split(',')[1]});
+
+      var payload={
+        notes:getFilledNotes(),
+        responsible:$('responsible').value.trim(),
+        startDate:$('startDate').value,
+        description:$('desc').value.trim(),
+        token:token,
+        link:link,
+        image:imgBase64,
+        taskPhotos:extraB64s
+      };
+      var res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      var out=await res.json();
+      if(!out.ok)throw new Error(out.error||'Save failed');
+
+      currentTaskNo=out.taskNo;
+      savedToken=token;
+      savedThreadLink=link;
+      $('taskNo').value=currentTaskNo;
+      $('savedTaskNo').textContent=currentTaskNo;
+
+      var cvFinal=await buildCanvas(link, currentTaskNo, exactEntryTime);
+      lastBlob=await new Promise(function(r){cvFinal.toBlob(r,'image/jpeg',0.9)});
+      var finalBase64=cvFinal.toDataURL('image/jpeg',0.88).split(',')[1];
+
+      fetch(API_URL,{
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'update_image',taskNo:currentTaskNo,token:token,image:finalBase64})
+      }).catch(function(){});
+
+      $('next').hidden=false;
+      done();
+      toast('Task completed! Saved as ' + currentTaskNo);
+      speakPrompt('Task completed');
+    }catch(e){
+      done();toast('Could not save: '+((e&&e.message)||'Check internet'));
+    }
+  });
+
+  $('btnOpenSavedThread').addEventListener('click',function(){
+    if(savedToken){
+      history.replaceState(null,'',location.pathname+'?r='+encodeURIComponent(savedToken));
+      openTaskViewer(savedToken);
+    }
+  });
+
+  $('btnShareImg').addEventListener('click',async function(){
+    if(!lastBlob)return;
+    var msg='*ACTION & FOLLOW-UP TRACKER*\n*Task No.:* '+currentTaskNo+'\n*Responsible:* '+val('responsible')+'\n*Open in App:* '+savedThreadLink;
+    try{
+      var file=new File([lastBlob],currentTaskNo+'.jpg',{type:'image/jpeg'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],text:msg});
+        return;
+      }
+    }catch(e){}
+    window.open('https://wa.me/?text='+encodeURIComponent(msg), '_blank');
+  });
+
+  $('btnReset').addEventListener('click',function(){
+    notesData=[''];renderNotesInputs();
+    ['responsible','desc'].forEach(function(id){$(id).value=''});
+    $('startDate').value=todayISO();
+    taskPendingPhotos=[];renderTaskPhotoPreviews();
+    savedThreadLink='';currentTaskNo='';savedToken='';
+    $('taskNo').value='Auto-generated on Save';
+    updateLiveClocks();
+    lastBlob=null;$('next').hidden=true;toast('Form cleared.');
+  });
+
+  var loadedTask=null, allUpdates=[], activeViewToken=null;
+
+  function formatStatusSummary(u){
+    if(u.status==='Completed') return 'Completed Date: ' + (u.statusDate || '-');
+    if(u.status==='In-Progress') return 'Expected Completion Date: ' + (u.statusDate || '-');
+    return 'Expected Start Date: ' + (u.statusDate || '-') + '  |  Estimated Time Required: ' + (u.timeRequired || '-');
+  }
+
+  function renderNoteUpdatesList(noteLabel, container){
+    var items = allUpdates.filter(function(u){return (u.noteRef || 'Note 1') === noteLabel});
+    items.forEach(function(u){
+      var card=document.createElement('div');
+      card.className='tree-card';
+      var tNoBadge = u.threadNo ? '<span class="thread-no-badge">'+esc(u.threadNo)+'</span>' : '';
+      var stBadge = '<span class="st-badge st-'+esc(u.status)+'">'+esc(u.status)+'</span>';
+      var meta=document.createElement('div');
+      meta.className='tree-meta';
+      meta.innerHTML=tNoBadge + stBadge + '<span class="tree-user">'+esc(u.userName)+'</span><span>• '+esc(u.postedAt)+'</span>';
+      var det=document.createElement('div');
+      det.className='tree-detail-box';
+      det.textContent=formatStatusSummary(u);
+      card.appendChild(meta);card.appendChild(det);
+
+      if(u.remarks){
+        var txt=document.createElement('div');
+        txt.className='tree-text';txt.textContent=u.remarks;
+        card.appendChild(txt);
+      }
+      if(u.photos && u.photos.length){
+        var pBar=document.createElement('div');
+        pBar.className='c-photo-bar';
+        u.photos.forEach(function(p){
+          var th=document.createElement('div');th.className='c-thumb';
+          var im=document.createElement('img');im.src=p.base64;
+          th.addEventListener('click',function(){openLb(p.base64)});
+          th.appendChild(im);pBar.appendChild(th);
+        });
+        card.appendChild(pBar);
+      }
+      container.appendChild(card);
+    });
+  }
+
+  function buildPerNoteSections(){
+    var rootWrap=$('perNoteThreadsContainer');
+    rootWrap.innerHTML='';
+    var notesList = (loadedTask && loadedTask.notes && loadedTask.notes.length) ? loadedTask.notes : ['Note 1'];
+
+    notesList.forEach(function(noteText, idx){
+      var noteLabel = 'Note '+(idx+1);
+      var sec=document.createElement('section');
+      sec.className='note-section';
+
+      sec.innerHTML=
+        '<div class="note-section-hdr">'+
+          '<h3 class="note-section-title">Action &amp; Follow-up for '+esc(noteLabel)+'</h3>'+
+          '<span class="live-clock-pill">'+esc(fmtNow())+'</span>'+
+        '</div>'+
+        '<div class="note-content-pill">'+esc(noteLabel+': '+noteText)+'</div>';
+
+      var curStatus='In-Progress', pendingImgs=[];
+
+      var fUser=document.createElement('div');fUser.className='field';
+      fUser.innerHTML='<label>Your Name / Department</label><input type="text" class="n-user" placeholder="e.g. Nitin / Production">';
+      sec.appendChild(fUser);
+
+      var fSt=document.createElement('div');fSt.className='field';
+      fSt.innerHTML='<label>Status (Completed / In-Progress / Pending)</label>'+
+        '<div class="status-group">'+
+          '<button type="button" class="st-opt" data-st="Completed">Completed</button>'+
+          '<button type="button" class="st-opt active" data-st="In-Progress">In-Progress</button>'+
+          '<button type="button" class="st-opt" data-st="Pending">Pending</button>'+
+        '</div>';
+      sec.appendChild(fSt);
+
+      var pair=document.createElement('div');pair.className='pair';
+      var fDate=document.createElement('div');fDate.className='field';
+      var dateLbl=document.createElement('label');dateLbl.textContent='Expected Completion Date';
+      var dateInp=document.createElement('input');dateInp.type='date';dateInp.value=todayISO();
+      fDate.appendChild(dateLbl);fDate.appendChild(dateInp);
+
+      var fTime=document.createElement('div');fTime.className='field';fTime.hidden=true;
+      var timeInp=document.createElement('input');timeInp.type='text';timeInp.placeholder='e.g. 2 Days / 4 Hours';
+      fTime.innerHTML='<label>Estimated Time Required</label>';fTime.appendChild(timeInp);
+      pair.appendChild(fDate);pair.appendChild(fTime);sec.appendChild(pair);
+
+      var fRem=document.createElement('div');fRem.className='field';
+      var remLblRow=document.createElement('div');remLblRow.className='lbl-row';
+      var remLbl=document.createElement('label');remLbl.textContent='Remarks / Action Update (Optional)';
+      var remTools=document.createElement('div');remTools.className='tool-pills';
+      var remMic=document.createElement('button');remMic.type='button';remMic.className='mic-btn';remMic.textContent='🎤 Voice to Text';
+      var remPerm=document.createElement('button');remPerm.type='button';remPerm.className='perm-shortcut-btn';remPerm.textContent='⚙️ Mic Help';
+      remPerm.addEventListener('click', openMicHelp);
+      remTools.appendChild(remMic);remTools.appendChild(remPerm);
+      remLblRow.appendChild(remLbl);remLblRow.appendChild(remTools);
+      var remTa=document.createElement('textarea');remTa.className='n-rem';remTa.style.height='78px';
+      remTa.placeholder='Type action update or tap Voice to Text...';
+      fRem.appendChild(remLblRow);fRem.appendChild(remTa);
+      sec.appendChild(fRem);
+      attachVoiceInput(remMic, remTa, null);
+
+      var fPh=document.createElement('div');fPh.className='field';
+      var phInp=document.createElement('input');phInp.type='file';phInp.accept='image/*';phInp.multiple=true;phInp.hidden=true;
+      var phBtn=document.createElement('button');phBtn.type='button';phBtn.className='add-photo-btn';phBtn.textContent='📷 Add Photo(s)';
+      var phPrev=document.createElement('div');phPrev.className='c-photo-bar';
+      fPh.innerHTML='<label>Attach Photos (Optional)</label>';
+      var phBtnWrap=document.createElement('div');phBtnWrap.appendChild(phInp);phBtnWrap.appendChild(phBtn);
+      fPh.appendChild(phBtnWrap);fPh.appendChild(phPrev);sec.appendChild(fPh);
+
+      var saveWrap=document.createElement('div');saveWrap.style.marginTop='12px';
+      var btnSaveUpd=document.createElement('button');btnSaveUpd.type='button';btnSaveUpd.className='btn save';
+      btnSaveUpd.innerHTML='<span>✅ Save Update ('+esc(noteLabel)+')</span>';
+      saveWrap.appendChild(btnSaveUpd);sec.appendChild(saveWrap);
+
+      fSt.querySelectorAll('.st-opt').forEach(function(optBtn){
+        optBtn.addEventListener('click',function(){
+          fSt.querySelectorAll('.st-opt').forEach(function(b){b.classList.remove('active')});
+          optBtn.classList.add('active');
+          curStatus=optBtn.getAttribute('data-st');
+          if(curStatus==='Completed'){dateLbl.textContent='Completion Date (Completed On)';fTime.hidden=true;timeInp.value='';}
+          else if(curStatus==='In-Progress'){dateLbl.textContent='Expected Completion Date';fTime.hidden=true;timeInp.value='';}
+          else{dateLbl.textContent='Expected Start Date';fTime.hidden=false;}
+        });
+      });
+
+      function renderPreviews(){
+        phPrev.innerHTML='';
+        pendingImgs.forEach(function(u, k){
+          var box=document.createElement('div');box.className='c-thumb';
+          var im=document.createElement('img');im.src=u;im.addEventListener('click',function(){openLb(u)});
+          var rm=document.createElement('button');rm.type='button';rm.className='rm-p';rm.textContent='×';
+          rm.addEventListener('click',function(e){e.stopPropagation();pendingImgs.splice(k,1);renderPreviews()});
+          box.appendChild(im);box.appendChild(rm);phPrev.appendChild(box);
+        });
+      }
+      phBtn.addEventListener('click',function(){phInp.click()});
+      phInp.addEventListener('change',function(){
+        Array.from(phInp.files||[]).forEach(function(file){
+          var r=new FileReader();
+          r.onload=function(){
+            var img=new Image();
+            img.onload=function(){
+              var max=1200,s=Math.min(1,max/Math.max(img.width,img.height));
+              var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+              c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+              pendingImgs.push(c.toDataURL('image/jpeg',0.82));renderPreviews();
+            };
+            img.src=r.result;
+          };
+          r.readAsDataURL(file);
+        });
+        phInp.value='';
+      });
+
+      var listContainer=document.createElement('div');
+      listContainer.style.marginTop='14px';
+      renderNoteUpdatesList(noteLabel, listContainer);
+
+      btnSaveUpd.addEventListener('click',async function(){
+        var uName=fUser.querySelector('.n-user').value.trim();
+        var rem=remTa.value.trim();
+        var dVal=dateInp.value;
+        var tReq=timeInp.value.trim();
+
+        if(!uName){toast('Please enter Your Name / Department');return}
+        if(!dVal){toast('Please select a date');return}
+        if(curStatus==='Pending' && !tReq){toast('Please enter Estimated Time Required');return}
+
+        btnSaveUpd.disabled=true;
+        btnSaveUpd.querySelector('span').textContent='Saving Update...';
+        try{
+          var b64s=pendingImgs.map(function(dUrl){return dUrl.split(',')[1]});
+          var res=await fetch(API_URL,{
+            method:'POST',
+            headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify({
+              action:'add_update',
+              taskNo:loadedTask.taskNo,
+              token:activeViewToken,
+              noteRef:noteLabel,
+              parentId:'ROOT',
+              userName:uName,
+              status:curStatus,
+              statusDate:dVal,
+              timeRequired:tReq,
+              remarks:rem,
+              images:b64s
+            })
+          });
+          var out=await res.json();
+          if(!out.ok)throw new Error(out.error||'Save failed');
+
+          var localPh=pendingImgs.map(function(dUrl){return {base64:dUrl}});
+          allUpdates.push({
+            updateId:out.updateId,
+            threadNo:out.threadNo || ('#'+(allUpdates.length+1)),
+            noteRef:noteLabel,
+            postedAt:out.postedAt,
+            userName:uName,
+            status:curStatus,
+            statusDate:out.statusDate || fmtDate(dVal),
+            timeRequired:tReq,
+            remarks:rem,
+            photos:localPh
+          });
+          listContainer.innerHTML='';
+          renderNoteUpdatesList(noteLabel, listContainer);
+
+          remTa.value='';
+          timeInp.value='';pendingImgs=[];renderPreviews();
+          toast('Update saved for '+noteLabel+' ('+out.threadNo+')!');
+          speakPrompt('Task completed');
+        }catch(err){
+          toast('Error: '+((err&&err.message)||'Could not save'));
+        }finally{
+          btnSaveUpd.disabled=false;
+          btnSaveUpd.querySelector('span').textContent='✅ Save Update ('+esc(noteLabel)+')';
+        }
+      });
+
+      sec.appendChild(listContainer);
+      rootWrap.appendChild(sec);
+    });
+  }
+
+  function openTaskViewer(token){
+    activeViewToken=token;
+    showScreen('view');
+    $('vMsg').hidden=false;
+    $('vMsg').textContent='Loading task...';
+    $('vImg').hidden=true;
+    $('vDl').hidden=true;
+    $('vTaskPhotosWrap').hidden=true;
+    $('vTaskPhotosBar').innerHTML='';
+    $('perNoteThreadsContainer').innerHTML='';
+
+    fetch(API_URL+'?r='+encodeURIComponent(token))
+      .then(function(r){return r.json()})
+      .then(function(o){
+        if(!o.ok)throw new Error(o.error||'Task not found');
+        loadedTask=o.task;
+        allUpdates=o.updates||[];
+        $('vTaskBadge').textContent='TASK NO: '+loadedTask.taskNo;
+        $('vTaskBadge').hidden=false;
+        if(o.image){
+          var url='data:image/jpeg;base64,'+o.image;
+          $('vImg').src=url;$('vImg').hidden=false;
+          var a=$('vDl');a.href=url;a.download=loadedTask.taskNo+'.jpg';a.hidden=false;
+          $('vMsg').hidden=true;
+        }else{
+          $('vMsg').textContent=(loadedTask.notes[0]||'')+' — '+loadedTask.responsible+' (Start: '+loadedTask.startDate+'): '+loadedTask.description;
+        }
+        if(o.taskPhotos && o.taskPhotos.length){
+          $('vTaskPhotosWrap').hidden=false;
+          o.taskPhotos.forEach(function(p){
+            var th=document.createElement('div');th.className='c-thumb';
+            var im=document.createElement('img');im.src=p.base64;
+            th.addEventListener('click',function(){openLb(p.base64)});
+            th.appendChild(im);$('vTaskPhotosBar').appendChild(th);
+          });
+        }
+        buildPerNoteSections();
+      })
+      .catch(function(e){$('vMsg').textContent='Could not open task: '+((e&&e.message)||'Check internet')});
+  }
+
+  var initToken=null;
+  try{initToken=new URLSearchParams(location.search).get('r')}catch(e){}
+  if(initToken){
+    openTaskViewer(initToken);
+  }else{
+    showScreen('new');
+  }
+})();
+</script>
+</body>
+</html>
