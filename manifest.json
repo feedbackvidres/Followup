@@ -7,9 +7,10 @@
   "theme_color": "#0f4c5c",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/906/906334.png",
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f4c5c'/><rect x='26' y='26' width='460' height='460' rx='92' fill='none' stroke='%23e36414' stroke-width='16'/><rect x='128' y='112' width='256' height='288' rx='32' fill='%23ffffff'/><path d='M184 216l40 40 104-104' fill='none' stroke='%23e36414' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/><line x1='180' y1='318' x2='332' y2='318' stroke='%230f4c5c' stroke-width='22' stroke-linecap='round'/></svg>",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
