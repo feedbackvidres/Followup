@@ -199,7 +199,6 @@
     background:var(--indigo-soft);color:#3730a3;font-weight:800;font-size:13.5px;cursor:pointer;
   }
 
-  .tool-pills{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
   .mic-btn{
     display:inline-flex;align-items:center;gap:5px;
     padding:6px 12px;border:1.5px solid #3730a3;border-radius:99px;
@@ -207,13 +206,6 @@
     font-size:12px;font-weight:800;cursor:pointer;
   }
   .mic-btn.listening{background:var(--red-soft);color:var(--red);border-color:var(--red);animation:pulse 1s infinite}
-
-  .perm-shortcut-btn{
-    display:inline-flex;align-items:center;gap:4px;
-    padding:6px 11px;border:1.5px solid #cbd5e1;border-radius:99px;
-    background:#fff;color:#1e293b;
-    font-size:11.5px;font-weight:800;cursor:pointer;
-  }
 
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
 
@@ -310,26 +302,6 @@
   .vimg{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:12px}
   .hint{margin:8px 0 0;font-size:13px;color:var(--muted)}
 
-  .modal-bg{
-    position:fixed;inset:0;z-index:70;
-    background:rgba(9,24,30,.78);
-    backdrop-filter:blur(4px);
-    display:flex;align-items:center;justify-content:center;
-    padding:16px;
-  }
-  .modal-card{
-    background:#fff;
-    border-top:5px solid #e36414;
-    border-radius:18px;
-    max-width:440px;width:100%;
-    padding:20px;
-    box-shadow:0 16px 40px rgba(0,0,0,.28);
-  }
-  .modal-card h3{margin:0 0 8px;font-size:18px;color:#0f4c5c}
-  .modal-steps{margin:12px 0;padding-left:18px;font-size:14px;color:var(--ink);display:grid;gap:8px}
-  .modal-actions{display:flex;gap:8px;margin-top:16px}
-  .modal-actions button{flex:1;padding:11px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;border:0}
-
   #lb{position:fixed;inset:0;z-index:60;background:var(--scrim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 12px}
   #lb img{max-width:100%;max-height:100%;object-fit:contain}
   #lbClose{position:absolute;top:12px;right:12px;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;background:#ffffff26;color:#fff;cursor:pointer}
@@ -394,7 +366,6 @@
   <section class="panel card-orange">
     <div class="sec-head">
       <h2 class="sec-title"><span class="sec-badge bg-orange">📝</span> Description &amp; Photos</h2>
-      <button type="button" class="perm-shortcut-btn" id="btnOpenMicHelpMain">⚙️ Mic Permission</button>
     </div>
 
     <div class="field">
@@ -478,24 +449,6 @@
 
   <div id="perNoteThreadsContainer" style="display:grid;gap:16px"></div>
 </main>
-
-<!-- MICROPHONE PERMISSION SHORTCUT MODAL -->
-<div class="modal-bg" id="micHelpModal" hidden>
-  <div class="modal-card">
-    <h3>🎤 Enable Microphone Permission</h3>
-    <p style="margin:0;font-size:13.5px;color:var(--muted)">If microphone access is blocked, follow these quick steps:</p>
-    <ol class="modal-steps">
-      <li>Tap the <b>Lock icon (🔒)</b> or <b>Tune icon (⚙️)</b> next to the website address bar at the top.</li>
-      <li>Select <b>Permissions</b> (or <b>Site settings</b>).</li>
-      <li>Set <b>Microphone</b> to <b>Allow</b>.</li>
-      <li>Tap <b>Test &amp; Enable Mic</b> below to verify access.</li>
-    </ol>
-    <div class="modal-actions">
-      <button type="button" id="btnTestMicNow" style="background:#0f4c5c;color:#fff">Test &amp; Enable Mic</button>
-      <button type="button" id="btnCloseMicHelp" style="background:var(--field);color:var(--ink);border:1px solid var(--line)">Close</button>
-    </div>
-  </div>
-</div>
 
 <div id="lb" hidden>
   <button id="lbClose" type="button">Close</button>
@@ -587,27 +540,6 @@
     if(voiceEnabled) speakPrompt('Voice notifications enabled');
   });
 
-  // MICROPHONE PERMISSION SHORTCUT MODAL
-  function openMicHelp(){ $('micHelpModal').hidden = false; }
-  function closeMicHelp(){ $('micHelpModal').hidden = true; }
-  $('btnOpenMicHelpMain').addEventListener('click', openMicHelp);
-  $('btnCloseMicHelp').addEventListener('click', closeMicHelp);
-  $('micHelpModal').addEventListener('click', function(e){ if(e.target === $('micHelpModal')) closeMicHelp(); });
-  $('btnTestMicNow').addEventListener('click', async function(){
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      toast('Microphone API is not supported in this browser.');
-      return;
-    }
-    try{
-      var s = await navigator.mediaDevices.getUserMedia({ audio: true });
-      s.getTracks().forEach(function(t){ t.stop(); });
-      closeMicHelp();
-      toast('Microphone permission is enabled and ready!');
-    }catch(err){
-      toast('Microphone is still blocked. Allow it from the address bar Lock icon.');
-    }
-  });
-
   // Speech-to-Text Helper
   function attachVoiceInput(btn, targetInput, onChangeCb){
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -637,8 +569,7 @@
       };
       rec.onerror = function(ev){
         if(ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')){
-          toast('Microphone permission blocked.');
-          openMicHelp();
+          toast('Please allow microphone access in your browser settings.');
         }else{
           toast('Could not capture voice clearly. Please try again.');
         }
@@ -1094,12 +1025,8 @@
       var fRem=document.createElement('div');fRem.className='field';
       var remLblRow=document.createElement('div');remLblRow.className='lbl-row';
       var remLbl=document.createElement('label');remLbl.textContent='Remarks / Action Update (Optional)';
-      var remTools=document.createElement('div');remTools.className='tool-pills';
       var remMic=document.createElement('button');remMic.type='button';remMic.className='mic-btn';remMic.textContent='🎤 Voice to Text';
-      var remPerm=document.createElement('button');remPerm.type='button';remPerm.className='perm-shortcut-btn';remPerm.textContent='⚙️ Mic Help';
-      remPerm.addEventListener('click', openMicHelp);
-      remTools.appendChild(remMic);remTools.appendChild(remPerm);
-      remLblRow.appendChild(remLbl);remLblRow.appendChild(remTools);
+      remLblRow.appendChild(remLbl);remLblRow.appendChild(remMic);
       var remTa=document.createElement('textarea');remTa.className='n-rem';remTa.style.height='78px';
       remTa.placeholder='Type action update or tap Voice to Text...';
       fRem.appendChild(remLblRow);fRem.appendChild(remTa);
